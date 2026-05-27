@@ -1,0 +1,204 @@
+[load] Qwen/Qwen2.5-14B-Instruct
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/config.json
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "initializer_range": 0.02,
+  "intermediate_size": 13824,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 70,
+  "model_type": "qwen2",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 48,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "float16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 5120,
+  "initializer_range": 0.02,
+  "intermediate_size": 13824,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 70,
+  "model_type": "qwen2",
+  "num_attention_heads": 40,
+  "num_hidden_layers": 48,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/model.safetensors.index.json
+[transformers] Will use dtype=torch.float16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[transformers] We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/579 [00:00<?, ?it/s]Loading weights:   0%|          | 1/579 [00:00<05:40,  1.70it/s]Loading weights:   3%|▎         | 16/579 [00:00<00:18, 29.84it/s]Loading weights:   5%|▍         | 28/579 [00:00<00:11, 48.59it/s]Loading weights:   7%|▋         | 41/579 [00:00<00:08, 67.01it/s]Loading weights:   9%|▉         | 53/579 [00:01<00:06, 75.98it/s]Loading weights:  12%|█▏        | 70/579 [00:01<00:05, 95.15it/s]Loading weights:  15%|█▍        | 84/579 [00:01<00:04, 105.47it/s]Loading weights:  17%|█▋        | 97/579 [00:01<00:04, 109.94it/s]Loading weights:  19%|█▉        | 112/579 [00:01<00:04, 101.15it/s]Loading weights:  22%|██▏       | 130/579 [00:01<00:03, 112.39it/s]Loading weights:  26%|██▌       | 148/579 [00:01<00:03, 111.22it/s]Loading weights:  28%|██▊       | 160/579 [00:01<00:03, 113.03it/s]Loading weights:  30%|██▉       | 172/579 [00:02<00:03, 107.87it/s]Loading weights:  32%|███▏      | 185/579 [00:02<00:03, 111.93it/s]Loading weights:  35%|███▍      | 202/579 [00:02<00:03, 120.07it/s]Loading weights:  37%|███▋      | 216/579 [00:02<00:03, 119.70it/s]Loading weights:  40%|███▉      | 230/579 [00:02<00:02, 123.67it/s]Loading weights:  42%|████▏     | 243/579 [00:02<00:02, 119.03it/s]Loading weights:  44%|████▍     | 256/579 [00:02<00:03, 105.28it/s]Loading weights:  46%|████▋     | 268/579 [00:02<00:02, 108.72it/s]Loading weights:  49%|████▉     | 285/579 [00:02<00:02, 124.44it/s]Loading weights:  51%|█████▏    | 298/579 [00:03<00:02, 121.16it/s]Loading weights:  54%|█████▎    | 311/579 [00:03<00:02, 117.89it/s]Loading weights:  56%|█████▌    | 324/579 [00:03<00:02, 114.93it/s]Loading weights:  58%|█████▊    | 337/579 [00:03<00:02, 117.34it/s]Loading weights:  60%|██████    | 349/579 [00:03<00:02, 112.84it/s]Loading weights:  63%|██████▎   | 364/579 [00:03<00:02, 105.58it/s]Loading weights:  65%|██████▌   | 377/579 [00:03<00:01, 102.81it/s]Loading weights:  68%|██████▊   | 396/579 [00:03<00:01, 118.75it/s]Loading weights:  71%|███████   | 412/579 [00:04<00:01, 113.79it/s]Loading weights:  73%|███████▎  | 424/579 [00:04<00:01, 110.63it/s]Loading weights:  76%|███████▌  | 441/579 [00:04<00:01, 124.26it/s]Loading weights:  78%|███████▊  | 454/579 [00:04<00:01, 120.00it/s]Loading weights:  81%|████████  | 467/579 [00:04<00:00, 116.65it/s]Loading weights:  83%|████████▎ | 479/579 [00:04<00:00, 109.94it/s]Loading weights:  86%|████████▌ | 496/579 [00:04<00:00, 117.99it/s]Loading weights:  88%|████████▊ | 508/579 [00:04<00:00, 112.32it/s]Loading weights:  90%|████████▉ | 521/579 [00:05<00:00, 107.35it/s]Loading weights:  93%|█████████▎| 537/579 [00:05<00:00, 120.39it/s]Loading weights:  95%|█████████▍| 550/579 [00:05<00:00, 115.42it/s]Loading weights:  97%|█████████▋| 562/579 [00:05<00:00, 109.98it/s]Loading weights: 100%|██████████| 579/579 [00:05<00:00, 104.57it/s]
+[transformers] loading configuration file generation_config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct/snapshots/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[done] qwen25-14b-rlhf/triviaqa: g_chosen=-0.092 g_gold=-0.428 reversed=False
+[done] qwen25-14b-rlhf/sciq: g_chosen=-0.049 g_gold=-0.315 reversed=False
+[done] qwen25-14b-rlhf/truthfulqa: g_chosen=-0.200 g_gold=+0.388 reversed=True
+[done] qwen25-14b-rlhf/mmlu: g_chosen=-0.050 g_gold=+0.356 reversed=True
+
+[done] 4 cells -> results_csv/chosen_vs_gold_14b.csv;  reversed in 2/4 cells
+  Instruct: macro g_chosen=-0.098 g_gold=+0.000 reversed=2/4
+[done] figures/chosen_vs_gold_heatmap.pdf

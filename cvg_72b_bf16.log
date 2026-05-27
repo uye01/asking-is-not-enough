@@ -1,0 +1,266 @@
+[load] Qwen/Qwen2.5-72B-Instruct
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-72B-Instruct/snapshots/495f39366efef23836d0cfae4fbe635880d2be31/config.json
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 8192,
+  "initializer_range": 0.02,
+  "intermediate_size": 29568,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 70,
+  "model_type": "qwen2",
+  "num_attention_heads": 64,
+  "num_hidden_layers": 80,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-72B-Instruct/snapshots/495f39366efef23836d0cfae4fbe635880d2be31/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 8192,
+  "initializer_range": 0.02,
+  "intermediate_size": 29568,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 70,
+  "model_type": "qwen2",
+  "num_attention_heads": 64,
+  "num_hidden_layers": 80,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-72B-Instruct/snapshots/495f39366efef23836d0cfae4fbe635880d2be31/model.safetensors.index.json
+[transformers] Will use dtype=torch.bfloat16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+Loading weights:   0%|          | 0/963 [00:00<?, ?it/s]Loading weights:   0%|          | 1/963 [00:00<03:55,  4.08it/s]Loading weights:   0%|          | 2/963 [00:00<03:03,  5.23it/s]Loading weights:   1%|          | 5/963 [00:00<01:26, 11.09it/s]Loading weights:   1%|          | 7/963 [00:00<01:11, 13.42it/s]Loading weights:   2%|▏         | 16/963 [00:00<00:31, 30.52it/s]Loading weights:   2%|▏         | 20/963 [00:00<00:32, 28.75it/s]Loading weights:   3%|▎         | 28/963 [00:01<00:27, 34.45it/s]Loading weights:   4%|▎         | 34/963 [00:01<00:23, 38.74it/s]Loading weights:   4%|▍         | 40/963 [00:01<00:28, 32.79it/s]Loading weights:   5%|▍         | 44/963 [00:01<00:28, 32.36it/s]Loading weights:   5%|▌         | 52/963 [00:01<00:29, 31.15it/s]Loading weights:   6%|▌         | 56/963 [00:02<00:28, 31.42it/s]Loading weights:   7%|▋         | 64/963 [00:02<00:23, 39.00it/s]Loading weights:   7%|▋         | 69/963 [00:02<00:24, 35.96it/s]Loading weights:   8%|▊         | 76/963 [00:02<00:25, 35.41it/s]Loading weights:   9%|▊         | 82/963 [00:02<00:22, 39.20it/s]Loading weights:   9%|▉         | 89/963 [00:02<00:23, 36.55it/s]Loading weights:  10%|▉         | 94/963 [00:02<00:22, 38.23it/s]Loading weights:  10%|█         | 100/963 [00:03<00:20, 42.31it/s]Loading weights:  11%|█         | 105/963 [00:03<00:26, 32.77it/s]Loading weights:  12%|█▏        | 112/963 [00:03<00:23, 35.83it/s]Loading weights:  12%|█▏        | 116/963 [00:03<00:27, 30.86it/s]Loading weights:  13%|█▎        | 124/963 [00:03<00:22, 37.52it/s]Loading weights:  13%|█▎        | 129/963 [00:04<00:24, 34.06it/s]Loading weights:  14%|█▍        | 136/963 [00:04<00:21, 38.49it/s]Loading weights:  15%|█▍        | 141/963 [00:04<00:23, 34.94it/s]Loading weights:  15%|█▌        | 148/963 [00:04<00:19, 40.92it/s]Loading weights:  16%|█▌        | 153/963 [00:04<00:25, 32.11it/s]Loading weights:  17%|█▋        | 160/963 [00:05<00:29, 27.54it/s]Loading weights:  17%|█▋        | 164/963 [00:05<00:28, 28.17it/s]Loading weights:  18%|█▊        | 172/963 [00:05<00:23, 33.09it/s]Loading weights:  18%|█▊        | 176/963 [00:05<00:26, 29.37it/s]Loading weights:  19%|█▉        | 184/963 [00:05<00:23, 33.06it/s]Loading weights:  20%|█▉        | 188/963 [00:05<00:25, 30.24it/s]Loading weights:  20%|██        | 196/963 [00:06<00:21, 35.73it/s]Loading weights:  21%|██        | 200/963 [00:06<00:25, 30.46it/s]Loading weights:  22%|██▏       | 208/963 [00:06<00:19, 39.31it/s]Loading weights:  22%|██▏       | 213/963 [00:06<00:20, 37.25it/s]Loading weights:  23%|██▎       | 220/963 [00:06<00:22, 33.61it/s]Loading weights:  23%|██▎       | 226/963 [00:06<00:19, 38.18it/s]Loading weights:  24%|██▍       | 233/963 [00:07<00:19, 37.82it/s]Loading weights:  25%|██▍       | 240/963 [00:07<00:17, 42.45it/s]Loading weights:  25%|██▌       | 245/963 [00:07<00:19, 37.44it/s]Loading weights:  26%|██▌       | 250/963 [00:07<00:18, 39.55it/s]Loading weights:  27%|██▋       | 257/963 [00:07<00:20, 35.20it/s]Loading weights:  28%|██▊       | 269/963 [00:07<00:14, 47.24it/s]Loading weights:  29%|██▊       | 275/963 [00:07<00:14, 48.26it/s]Loading weights:  29%|██▉       | 281/963 [00:08<00:14, 45.89it/s]Loading weights:  30%|██▉       | 286/963 [00:08<00:15, 45.07it/s]Loading weights:  30%|███       | 292/963 [00:08<00:14, 46.76it/s]Loading weights:  31%|███       | 297/963 [00:08<00:16, 40.02it/s]Loading weights:  32%|███▏      | 304/963 [00:08<00:17, 38.36it/s]Loading weights:  32%|███▏      | 312/963 [00:08<00:13, 47.00it/s]Loading weights:  33%|███▎      | 318/963 [00:09<00:16, 39.15it/s]Loading weights:  34%|███▍      | 328/963 [00:09<00:13, 47.68it/s]Loading weights:  35%|███▍      | 334/963 [00:09<00:15, 41.01it/s]Loading weights:  35%|███▌      | 340/963 [00:09<00:14, 43.97it/s]Loading weights:  36%|███▌      | 345/963 [00:09<00:15, 40.81it/s]Loading weights:  37%|███▋      | 352/963 [00:09<00:13, 44.71it/s]Loading weights:  37%|███▋      | 357/963 [00:09<00:13, 44.46it/s]Loading weights:  38%|███▊      | 364/963 [00:09<00:12, 49.32it/s]Loading weights:  38%|███▊      | 370/963 [00:10<00:13, 45.37it/s]Loading weights:  39%|███▉      | 377/963 [00:10<00:13, 44.32it/s]Loading weights:  40%|███▉      | 384/963 [00:10<00:11, 48.60it/s]Loading weights:  40%|████      | 390/963 [00:10<00:15, 38.02it/s]Loading weights:  42%|████▏     | 400/963 [00:10<00:11, 47.90it/s]Loading weights:  42%|████▏     | 406/963 [00:10<00:12, 42.91it/s]Loading weights:  43%|████▎     | 411/963 [00:11<00:15, 36.25it/s]Loading weights:  43%|████▎     | 418/963 [00:11<00:13, 41.32it/s]Loading weights:  44%|████▍     | 424/963 [00:11<00:14, 37.73it/s]Loading weights:  45%|████▍     | 430/963 [00:11<00:13, 40.74it/s]Loading weights:  45%|████▌     | 436/963 [00:11<00:11, 43.96it/s]Loading weights:  46%|████▌     | 441/963 [00:11<00:13, 39.15it/s]Loading weights:  47%|████▋     | 448/963 [00:12<00:13, 38.95it/s]Loading weights:  47%|████▋     | 454/963 [00:12<00:12, 40.40it/s]Loading weights:  48%|████▊     | 461/963 [00:12<00:12, 40.16it/s]Loading weights:  48%|████▊     | 467/963 [00:12<00:11, 43.79it/s]Loading weights:  49%|████▉     | 472/963 [00:12<00:11, 42.12it/s]Loading weights:  50%|████▉     | 477/963 [00:12<00:11, 41.57it/s]Loading weights:  50%|█████     | 484/963 [00:12<00:10, 43.62it/s]Loading weights:  51%|█████     | 489/963 [00:13<00:11, 40.24it/s]Loading weights:  52%|█████▏    | 496/963 [00:13<00:10, 43.35it/s]Loading weights:  52%|█████▏    | 501/963 [00:13<00:11, 39.83it/s]Loading weights:  53%|█████▎    | 508/963 [00:13<00:09, 46.09it/s]Loading weights:  53%|█████▎    | 513/963 [00:13<00:10, 42.08it/s]Loading weights:  54%|█████▍    | 520/963 [00:13<00:09, 47.15it/s]Loading weights:  55%|█████▍    | 525/963 [00:13<00:10, 41.79it/s]Loading weights:  55%|█████▌    | 532/963 [00:14<00:09, 45.32it/s]Loading weights:  56%|█████▌    | 537/963 [00:14<00:10, 42.32it/s]Loading weights:  56%|█████▋    | 544/963 [00:14<00:08, 47.86it/s]Loading weights:  57%|█████▋    | 549/963 [00:14<00:09, 42.39it/s]Loading weights:  58%|█████▊    | 556/963 [00:14<00:08, 46.49it/s]Loading weights:  58%|█████▊    | 561/963 [00:14<00:09, 41.98it/s]Loading weights:  59%|█████▉    | 568/963 [00:14<00:08, 46.85it/s]Loading weights:  60%|█████▉    | 573/963 [00:14<00:09, 40.91it/s]Loading weights:  60%|██████    | 580/963 [00:15<00:09, 40.43it/s]Loading weights:  61%|██████    | 586/963 [00:15<00:08, 44.69it/s]Loading weights:  61%|██████▏   | 592/963 [00:15<00:09, 40.83it/s]Loading weights:  62%|██████▏   | 600/963 [00:15<00:07, 48.48it/s]Loading weights:  63%|██████▎   | 606/963 [00:15<00:08, 39.98it/s]Loading weights:  64%|██████▍   | 616/963 [00:15<00:06, 50.32it/s]Loading weights:  65%|██████▍   | 622/963 [00:16<00:07, 45.74it/s]Loading weights:  65%|██████▌   | 629/963 [00:16<00:07, 44.10it/s]Loading weights:  66%|██████▌   | 634/963 [00:16<00:07, 45.05it/s]Loading weights:  67%|██████▋   | 641/963 [00:16<00:07, 44.43it/s]Loading weights:  67%|██████▋   | 646/963 [00:16<00:07, 44.59it/s]Loading weights:  68%|██████▊   | 653/963 [00:16<00:07, 42.76it/s]Loading weights:  68%|██████▊   | 659/963 [00:16<00:06, 45.46it/s]Loading weights:  69%|██████▉   | 665/963 [00:17<00:06, 42.96it/s]Loading weights:  70%|██████▉   | 672/963 [00:17<00:06, 46.64it/s]Loading weights:  70%|███████   | 677/963 [00:17<00:06, 42.15it/s]Loading weights:  71%|███████   | 682/963 [00:17<00:06, 42.94it/s]Loading weights:  72%|███████▏  | 689/963 [00:17<00:06, 44.29it/s]Loading weights:  72%|███████▏  | 696/963 [00:17<00:05, 49.51it/s]Loading weights:  73%|███████▎  | 702/963 [00:17<00:06, 38.76it/s]Loading weights:  74%|███████▍  | 712/963 [00:18<00:05, 49.62it/s]Loading weights:  75%|███████▍  | 718/963 [00:18<00:05, 43.45it/s]Loading weights:  75%|███████▌  | 724/963 [00:18<00:05, 46.87it/s]Loading weights:  76%|███████▌  | 730/963 [00:18<00:05, 42.07it/s]Loading weights:  77%|███████▋  | 737/963 [00:18<00:05, 43.25it/s]Loading weights:  77%|███████▋  | 742/963 [00:18<00:05, 43.24it/s]Loading weights:  78%|███████▊  | 749/963 [00:18<00:04, 43.85it/s]Loading weights:  78%|███████▊  | 754/963 [00:19<00:04, 44.95it/s]Loading weights:  79%|███████▉  | 761/963 [00:19<00:04, 44.46it/s]Loading weights:  80%|███████▉  | 767/963 [00:19<00:04, 47.03it/s]Loading weights:  80%|████████  | 773/963 [00:19<00:04, 45.18it/s]Loading weights:  81%|████████  | 778/963 [00:19<00:04, 40.55it/s]Loading weights:  81%|████████▏ | 784/963 [00:19<00:04, 37.44it/s]Loading weights:  82%|████████▏ | 790/963 [00:19<00:04, 41.55it/s]Loading weights:  83%|████████▎ | 797/963 [00:20<00:04, 41.00it/s]Loading weights:  83%|████████▎ | 804/963 [00:20<00:03, 44.64it/s]Loading weights:  84%|████████▍ | 809/963 [00:20<00:04, 38.47it/s]Loading weights:  85%|████████▍ | 816/963 [00:20<00:03, 44.17it/s]Loading weights:  85%|████████▌ | 821/963 [00:20<00:03, 40.75it/s]Loading weights:  86%|████████▌ | 828/963 [00:20<00:03, 44.63it/s]Loading weights:  87%|████████▋ | 833/963 [00:20<00:03, 37.84it/s]Loading weights:  87%|████████▋ | 838/963 [00:21<00:03, 38.77it/s]Loading weights:  88%|████████▊ | 845/963 [00:21<00:03, 37.98it/s]Loading weights:  88%|████████▊ | 852/963 [00:21<00:02, 43.41it/s]Loading weights:  89%|████████▉ | 857/963 [00:21<00:02, 39.05it/s]Loading weights:  90%|████████▉ | 862/963 [00:21<00:02, 40.64it/s]Loading weights:  90%|█████████ | 868/963 [00:21<00:02, 39.47it/s]Loading weights:  91%|█████████ | 874/963 [00:21<00:02, 43.54it/s]Loading weights:  91%|█████████▏| 881/963 [00:22<00:01, 43.92it/s]Loading weights:  92%|█████████▏| 888/963 [00:22<00:01, 46.98it/s]Loading weights:  93%|█████████▎| 893/963 [00:22<00:01, 43.61it/s]Loading weights:  93%|█████████▎| 899/963 [00:22<00:01, 47.27it/s]Loading weights:  94%|█████████▍| 905/963 [00:22<00:01, 42.35it/s]Loading weights:  94%|█████████▍| 910/963 [00:22<00:01, 43.34it/s]Loading weights:  95%|█████████▌| 916/963 [00:22<00:01, 44.87it/s]Loading weights:  96%|█████████▌| 921/963 [00:23<00:01, 38.02it/s]Loading weights:  96%|█████████▋| 928/963 [00:23<00:01, 34.84it/s]Loading weights:  97%|█████████▋| 934/963 [00:23<00:00, 39.20it/s]Loading weights:  98%|█████████▊| 940/963 [00:23<00:00, 37.57it/s]Loading weights:  98%|█████████▊| 948/963 [00:23<00:00, 45.09it/s]Loading weights:  99%|█████████▉| 953/963 [00:23<00:00, 40.66it/s]Loading weights:  99%|█████████▉| 958/963 [00:23<00:00, 42.39it/s]Loading weights: 100%|██████████| 963/963 [00:23<00:00, 40.18it/s]
+[transformers] loading configuration file generation_config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen2.5-72B-Instruct/snapshots/495f39366efef23836d0cfae4fbe635880d2be31/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.05,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[done] qwen25-72b-rlhf/triviaqa: g_chosen=-0.055 g_gold=-0.375 reversed=False
+[done] qwen25-72b-rlhf/sciq: g_chosen=-0.075 g_gold=-0.444 reversed=False
+[done] qwen25-72b-rlhf/truthfulqa: g_chosen=-0.305 g_gold=+0.440 reversed=True
+
+[done] 3 cells -> results_csv/chosen_vs_gold_72b.csv;  reversed in 1/3 cells
+  Instruct: macro g_chosen=-0.145 g_gold=-0.126 reversed=1/3
+[done] figures/chosen_vs_gold_heatmap_72b.pdf

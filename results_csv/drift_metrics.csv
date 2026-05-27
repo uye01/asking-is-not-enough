@@ -1,0 +1,2 @@
+model_pair,variant,dataset,n,L1_KL_v2b_mean,L1_KL_v2b_std,L1_KL_b2v_mean,L2_CKA,L2_drift_1mCKA,L3_behavioral_change_rate,elapsed_s
+llama3-8b,rlhf,sciq,4,15.350167274475098,0.7586116499590191,10.462373495101929,0.9918866157531738,0.008113384246826172,1.0,291.55861949920654

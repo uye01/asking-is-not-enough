@@ -1,0 +1,34 @@
+# Con4 - Verbalized Confidence Drift Artifact (Tian 2023 re-examination)
+# D2 environment, 2026-05-14
+# Assumes a single A100 80GB GPU. No training; inference and analysis only.
+
+# Core
+torch>=2.1.0
+transformers>=4.45.0
+accelerate>=0.30.0
+huggingface_hub>=0.24.0
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+safetensors>=0.4.0
+
+# Dataset loading
+datasets>=2.20.0
+
+# ECE / calibration
+netcal>=1.3.5
+
+# Analysis and statistics
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+scikit-learn>=1.4.0
+
+# Visualization (D8 hero figure)
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# CKA (drift L2 layer)
+# Minibatch implementation of Kornblith 2019 CKA. Local code/cka.py was planned for D6.
+
+# Progress display
+tqdm>=4.66.0

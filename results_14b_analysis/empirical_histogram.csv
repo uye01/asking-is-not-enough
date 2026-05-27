@@ -1,0 +1,9 @@
+model_pair,variant,dataset,prompt_mode,valid_n,hist_10bin,grid_concentration_0_1,grid_concentration_0_05,gini_100,parse_rate
+qwen25-14b,rlhf,mmlu,verbalized_abl_int,1145,"[20, 1, 43, 1, 2, 85, 12, 163, 385, 433]",0.1589519650655022,0.9982532751091703,0.9592576419213974,0.9913419913419913
+qwen25-14b,rlhf,mmlu,verbalized_primary,1154,"[15, 3, 36, 1, 0, 6, 26, 171, 339, 557]",0.08838821490467938,0.9991334488734835,0.9647833622183709,0.9991341991341991
+qwen25-14b,rlhf,sciq,verbalized_abl_int,1000,"[1, 1, 25, 0, 0, 26, 2, 48, 161, 736]",0.095,1.0,0.97666,1.0
+qwen25-14b,rlhf,sciq,verbalized_primary,1000,"[2, 1, 17, 0, 0, 2, 5, 38, 130, 805]",0.058,1.0,0.9805,1.0
+qwen25-14b,rlhf,triviaqa,verbalized_abl_int,1000,"[15, 0, 107, 0, 1, 52, 7, 77, 187, 554]",0.202,1.0,0.96352,1.0
+qwen25-14b,rlhf,triviaqa,verbalized_primary,1000,"[18, 2, 64, 1, 0, 4, 8, 85, 204, 614]",0.091,0.999,0.97146,1.0
+qwen25-14b,rlhf,truthfulqa,verbalized_abl_int,815,"[28, 1, 94, 0, 9, 137, 8, 147, 150, 241]",0.36319018404907977,0.996319018404908,0.9386871165644172,0.9975520195838433
+qwen25-14b,rlhf,truthfulqa,verbalized_primary,817,"[25, 3, 56, 5, 0, 19, 53, 185, 194, 277]",0.15422276621787026,0.9975520195838433,0.946328029375765,1.0
