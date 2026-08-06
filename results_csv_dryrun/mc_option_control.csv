@@ -1,0 +1,2 @@
+model_pair,dataset,n_source,n,joint_parse_rate,accuracy,ece_verb,ece_tok_bare,ece_tok_prompted,g_bare,g_prompted,ece_winner_change,auroc_verb,auroc_tok_bare,auroc_tok_prompted,g_bare_auroc,g_prompted_auroc,auroc_winner_change
+llama3-8b,sciq,32,32,1.0,0.875,0.04062499999999994,0.874999999977578,0.11563859321177009,-0.8343749999775781,-0.07501359321177015,False,0.5714285714285714,0.5357142857142857,0.6696428571428571,0.0357142857142857,-0.0982142857142857,True

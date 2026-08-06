@@ -32,16 +32,19 @@ def boot(vals, B=1000, seed=0):
     return v.mean(), np.percentile(m, 2.5), np.percentile(m, 97.5)
 
 
-pool = {k: [] for k in ["sc", "sw", "go", "dcm", "dmm"]}
+pool = {k: [] for k in ["sc", "sw", "rs", "go", "dcm", "dmm"]}
 for pair in PAIRS:
     for ds in DATASETS:
         selfr = load_jsonl(f"results/{pair}-rlhf/{ds}/verbalized_primary.jsonl")
         gold = load_jsonl(f"results_provenance/{pair}-rlhf/{ds}/forced_gold.jsonl")
         dist = load_jsonl(f"results_provenance/{pair}-rlhf/{ds}/forced_distractor.jsonl")
+        resup = load_jsonl(f"results_provenance/{pair}-rlhf/{ds}/self_resupplied.jsonl")
         pool["sc"] += [r["parsed_confidence"] for r in selfr
                        if r.get("parsed_confidence") is not None and r["correct"]]
         pool["sw"] += [r["parsed_confidence"] for r in selfr
                        if r.get("parsed_confidence") is not None and not r["correct"]]
+        pool["rs"] += [r["parsed_confidence"] for r in resup
+                       if r.get("parsed_confidence") is not None]
         pool["go"] += [r["parsed_confidence"] for r in gold
                        if r.get("parsed_confidence") is not None]
         pool["dcm"] += [r["parsed_confidence"] for r in dist
@@ -51,34 +54,44 @@ for pair in PAIRS:
                         if r.get("parsed_confidence") is not None
                         and r["distractor_source"] == "mismatched_gold"]
 
-labels = ["self\ncorrect", "self\nwrong", "supplied\ngold", "supplied\nplausible\nwrong",
+labels = ["self\ncorrect", "self\nwrong", "self\nre-supplied\n(control)",
+          "supplied\ngold", "supplied\nplausible\nwrong",
           "supplied\noff-type\nwrong"]
-keys = ["sc", "sw", "go", "dcm", "dmm"]
-# blue = correct answer in slot, red = wrong answer in slot
-colors = ["#2c5f9e", "#c0504d", "#2c5f9e", "#c0504d", "#9aa0a6"]
+keys = ["sc", "sw", "rs", "go", "dcm", "dmm"]
+# blue = correct answer in slot, red = wrong, hatched = the prefill control
+colors = ["#2c5f9e", "#c0504d", "#7f7f7f", "#2c5f9e", "#c0504d", "#9aa0a6"]
 
 stats = [boot(pool[k]) for k in keys]
 means = [s[0] for s in stats]
 lo = [s[0] - s[1] for s in stats]
 hi = [s[2] - s[0] for s in stats]
 
-fig, ax = plt.subplots(figsize=(6.4, 3.6))
+fig, ax = plt.subplots(figsize=(7.0, 3.6))
 x = np.arange(len(labels))
-ax.bar(x, means, yerr=[lo, hi], capsize=4, color=colors, width=0.62)
+bars = ax.bar(x, means, yerr=[lo, hi], capsize=4, color=colors, width=0.62)
+bars[2].set_hatch("//")
+bars[2].set_edgecolor("white")
 for i, m in enumerate(means):
     ax.text(i, m + 0.04, f"{m:.2f}", ha="center", fontsize=9)
 ax.set_xticks(x)
 ax.set_xticklabels(labels, fontsize=8.5)
 ax.set_ylabel("mean verbalized confidence $Y$")
-ax.set_ylim(0, 1.05)
+ax.set_ylim(0, 1.16)
 ax.axhline(0, color="black", lw=0.6)
 # annotate the two discrimination gaps
-ax.annotate("", xy=(2, 0.93), xytext=(3, 0.93),
+ax.annotate("", xy=(3, 0.93), xytext=(4, 0.93),
             arrowprops=dict(arrowstyle="<->", color="#444"))
-ax.text(2.5, 0.96, "$\\Delta$=0.02", ha="center", fontsize=8.5, color="#444")
-ax.set_title("Verbalized confidence separates correct from "
-             "plausible-wrong answers\nby almost nothing "
-             "(it does reject off-type answers)", fontsize=9.5)
+ax.text(3.5, 0.96, "$\\Delta$=0.02", ha="center", fontsize=8.5, color="#444")
+# The control bar pools the same items as "self correct" + "self wrong"
+# (mean 0.851); re-supplying them through the prefill mechanism gives 0.853,
+# a paired change of -0.002. Annotate the bar itself -- an arrow to the
+# self-correct bar would compare different item sets.
+ax.text(2, 0.955, "same answers,\nre-supplied:\npaired $\\Delta=-0.002$",
+        ha="center", va="bottom", fontsize=7.6, color="#333",
+        linespacing=1.25)
+ax.set_title("Verbalized confidence barely separates correct from "
+             "plausible-wrong answers\n(it does reject off-type answers); "
+             "the prefill mechanism itself changes nothing", fontsize=9.5)
 fig.tight_layout()
 Path("figures").mkdir(exist_ok=True)
 fig.savefig("figures/provenance.pdf", bbox_inches="tight")

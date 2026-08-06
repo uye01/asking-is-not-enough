@@ -1,5 +1,7 @@
 """P1.3 (paper_v5) — scorer-sensitivity check.
 
+LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+
 The main results score correctness with a lenient rule: normalized exact
 match OR two-way substring containment (parse_verbalized.answer_correct).
 A reviewer may worry the two-way substring rule over-credits answers.

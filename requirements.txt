@@ -1,4 +1,4 @@
-# Con4 - Verbalized Confidence Drift Artifact (Tian 2023 re-examination)
+# Verbalized-vs-token confidence protocol-sensitivity artifact.
 # D2 environment, 2026-05-14
 # Assumes a single A100 80GB GPU. No training; inference and analysis only.
 
@@ -26,9 +26,6 @@ scikit-learn>=1.4.0
 # Visualization (D8 hero figure)
 matplotlib>=3.8.0
 seaborn>=0.13.0
-
-# CKA (drift L2 layer)
-# Minibatch implementation of Kornblith 2019 CKA. Local code/cka.py was planned for D6.
 
 # Progress display
 tqdm>=4.66.0

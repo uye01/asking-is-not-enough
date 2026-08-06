@@ -1,5 +1,8 @@
 """Sensitivity grid hero figure (methodology Section 9, v3 reframe).
 
+LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+
+
 v3 reinterprets the v2 "2x2 ablation" as a protocol sensitivity grid. It keeps
 the same A/B/C/D cell definitions and computations while removing causal
 decomposition wording such as Delta_drift, Delta_bin, Delta_interaction,

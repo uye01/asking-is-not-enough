@@ -1,0 +1,9 @@
+analysis,metric,n_cells,point_flips,resolved_flips,mean_left_gap,mean_right_gap
+prompted_origin_main,ece,12,4,3,0.1433386731756515,0.06814356137663885
+prompted_origin_main,auroc,12,9,4,0.09415532336956822,-0.0635099921923096
+legacy_bare_origin,ece,12,9,5,0.02892289485172902,0.22957356632408513
+legacy_bare_origin,auroc,12,4,2,0.011853703603567295,0.1440694849639565
+short_origin_scored_legacy_bare,ece,12,3,3,0.16388780559396668,0.2210534493998676
+short_origin_scored_legacy_bare,auroc,12,7,2,0.09826625257437095,-0.05541420754313669
+short_origin_scored_at_origin,ece,12,2,0,0.04741326028880876,0.2210534493998676
+short_origin_scored_at_origin,auroc,12,2,0,-0.06662379106725139,-0.05541420754313669

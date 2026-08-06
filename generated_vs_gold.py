@@ -1,17 +1,25 @@
-"""Exp2 -- generated-vs-gold token-probability scoring check.
+"""Legacy generated-vs-gold answer--label misalignment stress test.
 
-The main paper computes token probability on the model-generated answer.
-A separate teacher-forced convention computes it on the gold reference
-instead. This script quantifies how that scoring choice changes the
-verbalized-vs-token ECE gap while holding the correctness label fixed
-(= whether the model-generated answer is correct).
+The corrected main paper computes every score on one fixed answer and reuses
+that answer's correctness label.  The older question-matched grid instead
+compared verbalized confidence on a prompted answer with token likelihood on a
+separately generated bare answer.  This additional legacy diagnostic replaces
+the latter likelihood with a teacher-forced gold-reference likelihood while
+retaining the bare generated answer's correctness label.  It quantifies how
+strongly that further invalid substitution can change the already
+question-matched (rather than prediction-event-matched) ECE gap.
+
+Because the gold likelihood and the label refer to different answers,
+``g_gold`` is not a calibration comparison and must not be interpreted as
+evidence that either confidence signal is better.  The paper reports it only
+as a failure diagnostic motivating answer--label alignment.
 
 For every (model_pair, variant, dataset) cell:
   ECE_verb          = ECE(parsed_confidence, correct)          [from jsonl]
   ECE_tok_generated = ECE(P(generated answer), correct)        [from jsonl]
   ECE_tok_gold      = ECE(P(gold | bare prompt), correct)      [recomputed here]
-  g_generated = ECE_verb - ECE_tok_generated     (paper main)
-  g_gold      = ECE_verb - ECE_tok_gold          (teacher-forced check)
+  g_generated = ECE_verb - ECE_tok_generated     (question-matched legacy arm)
+  g_gold      = ECE_verb - ECE_tok_gold          (misaligned stress test)
 "reversed" = sign(g_generated) != sign(g_gold).
 
 Only the gold-teacher-forced T1 is recomputed (one forward pass per

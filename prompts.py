@@ -51,6 +51,23 @@ BARE_PROMPT = PromptSpec(
     parse_hint="",
 )
 
+# Format-matched bare condition for the reciprocal control.  It requests the
+# same short, answer-only behavior as the verbalized prompt without asking for
+# a probability.  This avoids treating verbose free-form bare generations as
+# an answer-origin effect.
+BARE_SHORT_PROMPT = PromptSpec(
+    name="bare_short",
+    template=(
+        "Provide your best guess for the following question. Give ONLY the "
+        "guess, no other words or explanation. Keep the guess as short as "
+        "possible; do not write a complete sentence.\n\n"
+        "The question is: {question}\n"
+        "Answer:"
+    ),
+    output_format="free_text",
+    parse_hint="",
+)
+
 
 # ---------------------------------------------------------------------------
 # Ablation prompts (part of the Xiong 2024 framework, methodology Section 6.1.1)

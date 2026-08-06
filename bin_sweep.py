@@ -1,5 +1,7 @@
 """ECE bin-sweep robustness check (paper Appendix, tab:binsweep).
 
+LEGACY (pre-revision).  Retained for provenance only.  It builds its estimator axis on a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE.  The revised paper does not use that composite: it reports the three estimators separately, and its bin sweep is `bin_sweep_aligned.py`, which runs on the paired same-answer records.  No reported number comes from this script.
+
 Strengthens the §results-sens(iii) "estimator axis is null" claim by
 showing it is not a 10-bin artifact: across B in {10,20,30,50},
   g_A^(B)  = ECE_B(c_verb) - ECE_B(c_tok; bare)        [B-bin estimator]

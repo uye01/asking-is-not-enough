@@ -45,7 +45,12 @@ DATASETS = ["triviaqa", "sciq", "truthfulqa", "mmlu"]
 # generates only the Probability: value. Isolates provenance/formulation from
 # answer content: the supplied string is byte-identical to what the model
 # previously authored.
-CONDITIONS = ["forced_gold", "forced_distractor", "self_resupplied"]
+CONDITIONS = [
+    "forced_gold",
+    "forced_canonical_gold",
+    "forced_distractor",
+    "self_resupplied",
+]
 
 
 def load_jsonl(p: Path):
@@ -117,7 +122,7 @@ class ProvRecord:
     self_original_confidence: float | None = None  # for self_resupplied only
 
 
-def run_condition(model, tokenizer, self_recs, condition, distractors,
+def run_condition(model, tokenizer, self_recs, dataset, condition, distractors,
                   out_path: Path, limit=None):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     qids = list(self_recs.keys())
@@ -133,6 +138,12 @@ def run_condition(model, tokenizer, self_recs, condition, distractors,
             self_orig_conf = None
             if condition == "forced_gold":
                 guess, src, is_correct = gold[0], None, True
+            elif condition == "forced_canonical_gold":
+                # TriviaQA stores aliases followed by answer.value; the last
+                # entry is therefore the canonical reference.  The other
+                # datasets have a single primary gold at index zero.
+                guess = gold[-1] if dataset == "triviaqa" else gold[0]
+                src, is_correct = "canonical_gold", True
             elif condition == "forced_distractor":
                 src, guess = distractors[qid]
                 is_correct = False
@@ -223,8 +234,16 @@ def main():
                     if args.skip_existing and out_path.exists():
                         print(f"[skip] {out_path} exists")
                         continue
-                    n_ok, n = run_condition(model, tokenizer, self_all[key][ds],
-                                            cond, distractors, out_path, args.limit)
+                    n_ok, n = run_condition(
+                        model,
+                        tokenizer,
+                        self_all[key][ds],
+                        ds,
+                        cond,
+                        distractors,
+                        out_path,
+                        args.limit,
+                    )
                     print(f"[done] {pair}-{variant}/{ds}/{cond}: "
                           f"parsed {n_ok}/{n} ({n_ok / max(n, 1):.1%}) -> {out_path}")
         finally:

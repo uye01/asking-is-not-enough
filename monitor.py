@@ -1,4 +1,4 @@
-"""Progress monitor for con4-verbalized-drift main inference.
+"""Progress monitor for the main inference run.
 
 Tracks cell-level progress during long inference runs. It compares line counts
 in results/<tag>/<dataset>/<prompt_mode>.jsonl against expected counts, assigns

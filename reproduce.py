@@ -35,6 +35,7 @@ from parse_verbalized import (
 )
 from prompts import (
     BARE_PROMPT,
+    BARE_SHORT_PROMPT,
     VERBALIZED_CONDITIONS,
     PromptSpec,
     format_prompt,
@@ -164,6 +165,8 @@ def run_inference(
 
     prompt_mode values:
     - "bare": question only, token probabilities only.
+    - "bare_short": probability-free short-answer instruction used by the
+      format-matched reciprocal control.
     - "verbalized_primary"/"verbalized_abl_int"/"verbalized_abl_cat":
         verbalized template, model generation, parse_verbalized, and token
         probability readouts under the drift-controlled variant.
@@ -268,6 +271,8 @@ def main():
                 for pm in args.prompt_modes:
                     if pm == "bare":
                         spec = BARE_PROMPT
+                    elif pm == "bare_short":
+                        spec = BARE_SHORT_PROMPT
                     else:
                         cond_key = pm.replace("verbalized_", "")
                         if cond_key not in VERBALIZED_CONDITIONS:

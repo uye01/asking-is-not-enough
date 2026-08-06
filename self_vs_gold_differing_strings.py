@@ -18,8 +18,9 @@ correct items into two subsets:
   differing : normalize(self_string) != normalize(gold_string)
               -> the model's own answer is correct but a different surface
                  form from the supplied gold; comparing Y_self vs Y_gold
-                 here isolates the *phrasing/provenance* effect from the
-                 trivial string-equal case.
+                 here measures answer-formulation sensitivity beyond the
+                 trivial string-equal case. It does not causally isolate
+                 provenance from wording or specificity.
   equal     : normalize(self_string) == normalize(gold_string)
               -> trivial control; expected paired Delta ~= 0 because the
                  input to the model is essentially the same.
@@ -28,8 +29,10 @@ We report per-pair and pooled paired Delta = Y_self - Y_gold with bootstrap
 95% CIs on each subset, plus the share of correct items that fall in each
 subset.
 
-Output: results_csv/self_vs_gold_differing_strings.csv plus printed
-summary.
+Outputs:
+  * results_csv/self_vs_gold_differing_strings.csv (model--dataset cells)
+  * results_csv/self_vs_gold_differing_summary.csv (paper-facing pooled and
+    dataset summaries)
 """
 from __future__ import annotations
 import argparse
@@ -64,6 +67,8 @@ def main():
     ap.add_argument("--prov_root", default="results_provenance")
     ap.add_argument("--out_csv",
                     default="results_csv/self_vs_gold_differing_strings.csv")
+    ap.add_argument("--out_summary",
+                    default="results_csv/self_vs_gold_differing_summary.csv")
     args = ap.parse_args()
     self_root = Path(args.self_root)
     prov_root = Path(args.prov_root)
@@ -72,6 +77,13 @@ def main():
     macro_diff = []    # pooled paired Delta on the differing-string subset
     macro_eq   = []    # pooled paired Delta on the equal-string control subset
     pool_y_self_diff, pool_y_gold_diff = [], []  # marginal means on differing
+    scoped = {
+        "main_7_8b": {"diff": [], "equal": []},
+        "all_with_14b": {"diff": [], "equal": []},
+    }
+    by_dataset_main = {
+        ds: {"diff": [], "equal": []} for ds in DATASETS
+    }
 
     for pair in PAIRS:
         for ds in DATASETS:
@@ -135,11 +147,54 @@ def main():
             macro_eq   += d_equal
             pool_y_self_diff += ys_diff
             pool_y_gold_diff += yg_diff
+            scoped["all_with_14b"]["diff"] += d_differ
+            scoped["all_with_14b"]["equal"] += d_equal
+            if pair != "qwen25-14b":
+                scoped["main_7_8b"]["diff"] += d_differ
+                scoped["main_7_8b"]["equal"] += d_equal
+                by_dataset_main[ds]["diff"] += d_differ
+                by_dataset_main[ds]["equal"] += d_equal
 
     df = pd.DataFrame(rows)
     out = Path(args.out_csv); out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, index=False)
+
+    summary_rows = []
+    for scope, values in scoped.items():
+        md, lod, hid = boot_ci(values["diff"])
+        me, loe, hie = boot_ci(values["equal"])
+        summary_rows.append({
+            "scope": scope,
+            "dataset": "all",
+            "n_differing": len(values["diff"]),
+            "delta_differing": md,
+            "delta_differing_lo": lod,
+            "delta_differing_hi": hid,
+            "n_equal": len(values["equal"]),
+            "delta_equal": me,
+            "delta_equal_lo": loe,
+            "delta_equal_hi": hie,
+        })
+    for ds, values in by_dataset_main.items():
+        md, lod, hid = boot_ci(values["diff"])
+        me, loe, hie = boot_ci(values["equal"])
+        summary_rows.append({
+            "scope": "main_7_8b",
+            "dataset": ds,
+            "n_differing": len(values["diff"]),
+            "delta_differing": md,
+            "delta_differing_lo": lod,
+            "delta_differing_hi": hid,
+            "n_equal": len(values["equal"]),
+            "delta_equal": me,
+            "delta_equal_lo": loe,
+            "delta_equal_hi": hie,
+        })
+    summary_out = Path(args.out_summary)
+    summary_out.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(summary_rows).to_csv(summary_out, index=False)
     print(f"[done] {len(df)} cells -> {out}\n")
+    print(f"[done] {len(summary_rows)} summary rows -> {summary_out}\n")
 
     print("=== per-pair macro (across 4 datasets, correct subset) ===")
     for p in PAIRS:

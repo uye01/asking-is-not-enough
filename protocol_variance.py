@@ -1,5 +1,7 @@
 """Exp1 — Protocol variance decomposition (no re-inference).
 
+LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+
 Question: does a protocol choice move the verbalized-vs-token ECE gap
 (g) by as much as changing the model family or dataset?
 
@@ -114,15 +116,38 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     o = out.dropna().sort_values("mean_abs_shift_g")
-    colors = ["#4C72B0" if any(t in s for t in ("Prefix", "Token", "estimator"))
-              else "#888888" for s in o.source]
-    fig, ax = plt.subplots(figsize=(6.2, 3.4))
-    ax.barh(o.source, o.mean_abs_shift_g, xerr=o["std"], color=colors,
-            capsize=3)
-    ax.set_xlabel(r"mean $|\Delta g|$  (shift in verb-vs-tok ECE gap)")
-    ax.set_title("Protocol choices vs.\\ model/dataset variation\n"
-                 "(blue = protocol axis, grey = model/dataset/variant)",
-                 fontsize=9)
+    # Readable axis names; protocol axes are highlighted against the
+    # model/dataset/variant baselines they are being compared with.
+    PRETTY = {
+        "Prefix (g_A vs g_B)": "Conditioning context (bare vs. prefix)",
+        "Token position (T1 vs T2)": "Token readout (span vs. first token)",
+        "ECE estimator (10-bin vs bin-free)": "ECE estimator (10-bin vs. bin-free)",
+        "Dataset identity": "Dataset identity",
+        "Model family": "Model family",
+        "Variant (base vs. Instruct)": "Variant (base vs. Instruct)",
+        "Variant (base vs Instruct)": "Variant (base vs. Instruct)",
+    }
+    is_proto = [any(t in s for t in ("Prefix", "Token", "estimator"))
+                for s in o.source]
+    colors = ["#4C72B0" if p else "#B8B8B8" for p in is_proto]
+    labels = [PRETTY.get(s, s) for s in o.source]
+    fig, ax = plt.subplots(figsize=(6.2, 3.0))
+    ax.barh(labels, o.mean_abs_shift_g, xerr=o["std"], color=colors,
+            capsize=3, error_kw={"elinewidth": 0.9, "capthick": 0.9})
+    for y, (v, p) in enumerate(zip(o.mean_abs_shift_g, is_proto)):
+        ax.text(v + 0.012, y, f"{v:.2f}", va="center", fontsize=8,
+                fontweight="bold" if p else "normal")
+    ax.set_xlabel(r"mean $|\Delta g|$ when one factor is changed")
+    ax.set_xlim(0, max(o.mean_abs_shift_g + o["std"]) * 1.08)
+    for s in ("top", "right"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(labelsize=9)
+    ax.set_axisbelow(True)
+    ax.xaxis.grid(True, color="#DDDDDD", linewidth=0.6)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color="#4C72B0", label="protocol choice"),
+                       Patch(color="#B8B8B8", label="model / dataset / variant")],
+              loc="lower right", fontsize=8, frameon=False)
     fig.tight_layout()
     Path("figures").mkdir(exist_ok=True)
     fig.savefig("figures/protocol_variance.pdf", bbox_inches="tight")

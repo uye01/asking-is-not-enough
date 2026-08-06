@@ -1,6 +1,9 @@
 """Task A (paper_v4) — multi-metric robustness, fully offline.
 
-Reviewer attack defended: "is the protocol sensitivity ECE-specific?"
+LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+
+
+Question addressed: is the protocol sensitivity ECE-specific?
 
 For every (model_pair, variant, dataset) cell we recompute the
 verbalized-vs-token *gap* under four additional scoring rules besides
