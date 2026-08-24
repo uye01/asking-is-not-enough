@@ -1,3 +1,7 @@
+# Paper Link (arXiv)
+
+[https://arxiv.org/abs/2605.27752](https://arxiv.org/abs/2605.27752)
+
 # Code Reproducibility Notes
 
 This directory contains the scripts and cached outputs used for the paper.
