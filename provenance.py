@@ -180,6 +180,9 @@ def main():
     ap.add_argument("--out_root", default="results_provenance")
     ap.add_argument("--model_pairs", nargs="*",
                     default=["llama3-8b", "mistral-7b-v03", "qwen25-7b"])
+    ap.add_argument("--run_pairs", nargs="*", default=None,
+                    help="subset of --model_pairs to run; the others only "
+                         "contribute to the cross-model distractor pool")
     ap.add_argument("--variants", nargs="*", default=["rlhf"])
     ap.add_argument("--datasets", nargs="*", default=DATASETS)
     ap.add_argument("--limit", type=int, default=None,
@@ -211,6 +214,8 @@ def main():
     # 2. Per model: load once, run requested conditions across datasets.
     for key in list(self_all.keys()):
         pair, variant = key
+        if args.run_pairs is not None and pair not in args.run_pairs:
+            continue
         # pre-skip: if every requested (ds, cond) cell already exists, do not
         # load the model at all (saves the big GPU load when we are only
         # adding 14B and the 7-8B cells are already on disk).

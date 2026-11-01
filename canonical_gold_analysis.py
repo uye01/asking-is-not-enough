@@ -74,7 +74,11 @@ def main() -> None:
     )
     parser.add_argument("--B", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--models", nargs="*", default=None,
+                    help="model pairs to analyze (default: PAIRS)")
     args = parser.parse_args()
+    if args.models:
+        PAIRS[:] = args.models
 
     effects: dict[str, dict[str, list[float]]] = {
         "gold_minus_self_wrong": {dataset: [] for dataset in DATASETS},
@@ -120,6 +124,7 @@ def main() -> None:
             gold_le_self_wrong: list[float] = []
             gold_plausible: list[float] = []
             gold_le_plausible: list[float] = []
+            gold_lt_plausible: list[float] = []
             formulation_diff: list[float] = []
             formulation_same: list[float] = []
             n_plausible_original = 0
@@ -167,6 +172,7 @@ def main() -> None:
                 difference = float(gold_conf) - float(wrong["parsed_confidence"])
                 gold_plausible.append(difference)
                 gold_le_plausible.append(float(difference <= 0))
+                gold_lt_plausible.append(float(difference < 0))
 
             effects["gold_minus_self_wrong"][dataset] += gold_self_wrong
             effects["fraction_gold_le_self_wrong"][dataset] += gold_le_self_wrong
@@ -192,6 +198,8 @@ def main() -> None:
                 "n_gold_minus_plausible_wrong_audited": len(gold_plausible),
                 "gold_minus_plausible_wrong_audited": mean(gold_plausible),
                 "fraction_gold_le_plausible_wrong_audited": mean(gold_le_plausible),
+                # strict part of the "gold <= wrong" fraction; the rest are ties
+                "fraction_gold_lt_plausible_wrong_audited": mean(gold_lt_plausible),
                 "n_formulation_different": len(formulation_diff),
                 "generated_minus_gold_different": mean(formulation_diff),
                 "n_formulation_same": len(formulation_same),

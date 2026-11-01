@@ -49,6 +49,7 @@ from prompts import (
     format_prompt,
 )
 from reproduce import MODEL_PAIRS, _load_model, _wrap_with_chat_template
+from seeding import cell_seed
 
 
 DATASETS = ["triviaqa", "sciq", "truthfulqa", "mmlu"]
@@ -429,18 +430,23 @@ def summarize(
     out_macro: Path,
     B: int,
     seed: int,
+    summary_models: list[str] | None = None,
+    cell_seeds: bool = False,
 ) -> None:
+    models = summary_models if summary_models is not None else MAIN_PAIRS
     rows: list[dict] = []
     boots: list[dict[str, np.ndarray]] = []
     for path in sorted(out_root.glob("*-rlhf/*/reciprocal_control.jsonl")):
         tag = path.parents[1].name
         pair = tag.removesuffix("-rlhf")
-        if pair not in MAIN_PAIRS:
+        if pair not in models:
             continue
         dataset = path.parent.name
         records = _load_jsonl(path)
         point = _point_metrics(records)
-        boot = _bootstrap(records, B=B, seed=seed + len(rows))
+        boot = _bootstrap(records, B=B, seed=(
+            cell_seed(seed, tag, dataset) if cell_seeds else seed + len(rows)
+        ))
         rows.append({
             "model_pair": pair,
             "variant": "rlhf",
@@ -452,7 +458,7 @@ def summarize(
         boots.append(boot)
 
     cells = pd.DataFrame(rows).sort_values(["model_pair", "dataset"])
-    expected_cells = len(MAIN_PAIRS) * len(DATASETS)
+    expected_cells = len(models) * len(DATASETS)
     if len(cells) != expected_cells:
         raise RuntimeError(
             f"reciprocal summary expected {expected_cells} cells, "
@@ -537,6 +543,9 @@ def main() -> None:
     ap.add_argument("--max_target_tokens", type=int, default=64)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--B", type=int, default=1000)
+    ap.add_argument("--cell_seeds", action="store_true",
+                    help="Seed each cell's bootstrap from its identity "
+                         "(model, dataset) instead of its iteration order.")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument(
@@ -545,6 +554,8 @@ def main() -> None:
         help="reuse existing answers and elicited confidences; rerun scoring only",
     )
     ap.add_argument("--summarize_only", action="store_true")
+    ap.add_argument("--summary_models", nargs="*", default=None,
+                    help="model pairs pooled in the summary (default: MAIN_PAIRS)")
     args = ap.parse_args()
 
     if not args.summarize_only:
@@ -601,6 +612,8 @@ def main() -> None:
         args.out_macro,
         B=args.B,
         seed=args.seed,
+        summary_models=args.summary_models,
+        cell_seeds=args.cell_seeds,
     )
     print(f"[done] {args.out_cells} | {args.out_macro}")
 

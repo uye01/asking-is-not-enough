@@ -33,10 +33,11 @@ def main() -> None:
                     default=Path("results_csv/bin_sweep_aligned_cells.csv"))
     ap.add_argument("--out_macro", type=Path,
                     default=Path("results_csv/bin_sweep_aligned_macro.csv"))
+    ap.add_argument("--models", nargs="*", default=MAIN_PAIRS)
     args = ap.parse_args()
 
     rows = []
-    for pair in MAIN_PAIRS:
+    for pair in args.models:
         for dataset in DATASETS:
             path = args.root / f"{pair}-rlhf" / dataset / "paired_context.jsonl"
             df = pd.DataFrame(_load_jsonl(path))

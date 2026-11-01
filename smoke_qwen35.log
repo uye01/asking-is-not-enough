@@ -1,0 +1,242 @@
+[plan] root=results_smoke_qwen35 | pairs=['qwen35-9b'] | variants=['rlhf'] | datasets=['triviaqa'] | modes=['verbalized_primary']
+[load] Qwen/Qwen3.5-9B  (1 cells pending)
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[transformers] Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "partial_rotary_factor": 0.25,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Qwen3_5Config {
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration"
+  ],
+  "dtype": "float16",
+  "image_token_id": 248056,
+  "model_type": "qwen3_5",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attn_output_gate": true,
+    "bos_token_id": null,
+    "dtype": "bfloat16",
+    "eos_token_id": 248044,
+    "full_attention_interval": 4,
+    "head_dim": 256,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 12288,
+    "layer_types": [
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention",
+      "linear_attention",
+      "linear_attention",
+      "linear_attention",
+      "full_attention"
+    ],
+    "linear_conv_kernel_dim": 4,
+    "linear_key_head_dim": 128,
+    "linear_num_key_heads": 16,
+    "linear_num_value_heads": 32,
+    "linear_value_head_dim": 128,
+    "mamba_ssm_dtype": "float32",
+    "max_position_embeddings": 262144,
+    "mlp_only_layers": [],
+    "model_type": "qwen3_5_text",
+    "mtp_num_hidden_layers": 1,
+    "mtp_use_dedicated_embeddings": false,
+    "num_attention_heads": 16,
+    "num_hidden_layers": 32,
+    "num_key_value_heads": 4,
+    "pad_token_id": null,
+    "partial_rotary_factor": 0.25,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "partial_rotary_factor": 0.25,
+      "rope_theta": 10000000,
+      "rope_type": "default"
+    },
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 248320
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "video_token_id": 248057,
+  "vision_config": {
+    "deepstack_visual_indexes": [],
+    "depth": 27,
+    "hidden_act": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "in_channels": 3,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "model_type": "qwen3_5_vision",
+    "num_heads": 16,
+    "num_position_embeddings": 2304,
+    "out_hidden_size": 4096,
+    "patch_size": 16,
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [09:13<27:40, 553.59s/it]Fetching 4 files:  50%|█████     | 2/4 [09:36<08:02, 241.45s/it]Fetching 4 files: 100%|██████████| 4/4 [09:36<00:00, 144.14s/it]
+[transformers] Will use dtype=torch.bfloat16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "eos_token_id": 248044,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+[transformers] We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<01:19,  5.38it/s]Loading weights:   0%|          | 2/427 [00:00<01:32,  4.59it/s]Loading weights:   6%|▋         | 27/427 [00:00<00:05, 71.16it/s]Loading weights:  10%|█         | 43/427 [00:00<00:04, 95.65it/s]Loading weights:  15%|█▌        | 65/427 [00:00<00:02, 130.46it/s]Loading weights:  19%|█▉        | 81/427 [00:00<00:02, 137.47it/s]Loading weights:  23%|██▎       | 99/427 [00:00<00:02, 142.56it/s]Loading weights:  28%|██▊       | 120/427 [00:01<00:01, 159.31it/s]Loading weights:  33%|███▎      | 143/427 [00:01<00:01, 173.15it/s]Loading weights:  38%|███▊      | 162/427 [00:01<00:01, 167.36it/s]Loading weights:  44%|████▎     | 186/427 [00:01<00:01, 181.46it/s]Loading weights:  48%|████▊     | 205/427 [00:01<00:01, 164.95it/s]Loading weights:  53%|█████▎    | 226/427 [00:01<00:01, 172.82it/s]Loading weights:  58%|█████▊    | 248/427 [00:01<00:00, 181.59it/s]Loading weights:  63%|██████▎   | 267/427 [00:01<00:00, 175.95it/s]Loading weights:  68%|██████▊   | 292/427 [00:02<00:00, 185.95it/s]Loading weights:  73%|███████▎  | 311/427 [00:02<00:00, 161.94it/s]Loading weights:  77%|███████▋  | 329/427 [00:02<00:00, 165.07it/s]Loading weights:  81%|████████  | 346/427 [00:02<00:00, 156.25it/s]Loading weights:  85%|████████▍ | 362/427 [00:02<00:00, 150.80it/s]Loading weights:  89%|████████▊ | 378/427 [00:02<00:00, 145.19it/s]Loading weights:  93%|█████████▎| 395/427 [00:02<00:00, 149.99it/s]Loading weights:  96%|█████████▋| 411/427 [00:02<00:00, 145.17it/s]Loading weights: 100%|█████████▉| 426/427 [00:03<00:00, 128.00it/s]Loading weights: 100%|██████████| 427/427 [00:03<00:00, 142.03it/s]
+[transformers] Generation config file not found, using a generation config created from the model config.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+[transformers] Generate config GenerationConfig {}
+
+[infer] Qwen/Qwen3.5-9B | triviaqa | verbalized_primary
+triviaqa/verbalized_primary:   0%|          | 0/4 [00:00<?, ?it/s]triviaqa/verbalized_primary:  25%|██▌       | 1/4 [00:01<00:05,  1.71s/it]triviaqa/verbalized_primary:  50%|█████     | 2/4 [00:02<00:02,  1.38s/it]triviaqa/verbalized_primary:  75%|███████▌  | 3/4 [00:04<00:01,  1.28s/it]triviaqa/verbalized_primary: 100%|██████████| 4/4 [00:05<00:00,  1.17s/it]triviaqa/verbalized_primary: 100%|██████████| 4/4 [00:05<00:00,  1.26s/it]

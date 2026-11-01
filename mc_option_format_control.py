@@ -40,6 +40,7 @@ from paired_context import (
 )
 from parse_verbalized import parse_confidence_continuous, parse_guess
 from reproduce import MODEL_PAIRS, _load_model, _wrap_with_chat_template
+from seeding import cell_seed
 
 
 PAIRS = ["llama3-8b", "mistral-7b-v03", "qwen25-7b"]
@@ -308,11 +309,16 @@ def summarize(
     out_macro: Path,
     B: int,
     seed: int,
+    summary_models: list[str] | None = None,
+    cell_seeds: bool = False,
 ) -> None:
+    models = summary_models if summary_models is not None else PAIRS
     rows = []
     boots = []
     for path in sorted(out_root.glob("*-rlhf/*/mc_option_control.jsonl")):
         pair = path.parents[1].name.removesuffix("-rlhf")
+        if summary_models is not None and pair not in models:
+            continue
         dataset = path.parent.name
         records = [json.loads(line) for line in path.open() if line.strip()]
         frame = pd.DataFrame(records).dropna(subset=[
@@ -322,7 +328,10 @@ def summarize(
             "tspan_prompted_same_answer",
         ])
         point = _point_metrics(frame)
-        boot = _bootstrap_metrics(frame, B=B, seed=seed + len(rows) * 1009)
+        boot = _bootstrap_metrics(frame, B=B, seed=(
+            cell_seed(seed, pair, dataset) if cell_seeds
+            else seed + len(rows) * 1009
+        ))
         row = {
             "model_pair": pair,
             "dataset": dataset,
@@ -338,7 +347,7 @@ def summarize(
         rows.append(row)
         boots.append(boot)
     cells = pd.DataFrame(rows).sort_values(["model_pair", "dataset"])
-    expected_cells = len(PAIRS) * len(DATASETS)
+    expected_cells = len(models) * len(DATASETS)
     if len(cells) != expected_cells:
         raise RuntimeError(
             f"MC control expected {expected_cells} cells, found {len(cells)}"
@@ -391,6 +400,9 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--seed", type=int, default=20260803)
     parser.add_argument("--B", type=int, default=1000)
+    parser.add_argument("--cell_seeds", action="store_true",
+                        help="Seed each cell's bootstrap from its identity "
+                             "(model, dataset) instead of its iteration order.")
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument(
         "--rescore_only",
@@ -398,6 +410,8 @@ def main() -> None:
         help="reuse cached answers and verbalized confidences; rerun scoring only",
     )
     parser.add_argument("--summarize_only", action="store_true")
+    parser.add_argument("--summary_models", nargs="*", default=None,
+                        help="model pairs pooled in the summary (default: PAIRS)")
     args = parser.parse_args()
 
     if not args.summarize_only:
@@ -439,7 +453,8 @@ def main() -> None:
                 gc.collect()
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
-    summarize(args.out_root, args.out_csv, args.out_macro, args.B, args.seed)
+    summarize(args.out_root, args.out_csv, args.out_macro, args.B, args.seed,
+              summary_models=args.summary_models, cell_seeds=args.cell_seeds)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,179 @@
+[plan] root=results_smoke_qwen3 | pairs=['qwen3-8b'] | variants=['rlhf'] | datasets=['triviaqa'] | modes=['verbalized_primary']
+[load] Qwen/Qwen3-8B  (1 cells pending)
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/config.json
+[transformers] Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "initializer_range": 0.02,
+  "intermediate_size": 12288,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Qwen3Config {
+  "architectures": [
+    "Qwen3ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "float16",
+  "eos_token_id": 151645,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "initializer_range": 0.02,
+  "intermediate_size": 12288,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 40960,
+  "max_window_layers": 36,
+  "model_type": "qwen3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 36,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 151936
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/model.safetensors.index.json
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files:  20%|██        | 1/5 [08:13<32:53, 493.47s/it]Fetching 5 files:  40%|████      | 2/5 [08:19<10:19, 206.62s/it]Fetching 5 files: 100%|██████████| 5/5 [08:19<00:00, 99.86s/it] 
+[transformers] Will use dtype=torch.float16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[transformers] We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<02:28,  2.67it/s]Loading weights:   5%|▌         | 21/399 [00:00<00:06, 55.74it/s]Loading weights:  11%|█▏        | 45/399 [00:00<00:03, 102.29it/s]Loading weights:  15%|█▌        | 61/399 [00:00<00:02, 116.99it/s]Loading weights:  20%|██        | 81/399 [00:00<00:02, 131.46it/s]Loading weights:  26%|██▌       | 103/399 [00:00<00:02, 145.60it/s]Loading weights:  31%|███▏      | 125/399 [00:01<00:01, 155.31it/s]Loading weights:  37%|███▋      | 147/399 [00:01<00:01, 168.43it/s]Loading weights:  41%|████▏     | 165/399 [00:01<00:01, 170.12it/s]Loading weights:  46%|████▋     | 185/399 [00:01<00:01, 176.23it/s]Loading weights:  51%|█████     | 204/399 [00:01<00:01, 174.86it/s]Loading weights:  56%|█████▌    | 224/399 [00:01<00:00, 181.32it/s]Loading weights:  62%|██████▏   | 246/399 [00:01<00:00, 178.83it/s]Loading weights:  67%|██████▋   | 268/399 [00:01<00:00, 175.75it/s]Loading weights:  73%|███████▎  | 290/399 [00:01<00:00, 177.60it/s]Loading weights:  78%|███████▊  | 312/399 [00:02<00:00, 173.24it/s]Loading weights:  84%|████████▎ | 334/399 [00:02<00:00, 171.06it/s]Loading weights:  89%|████████▉ | 356/399 [00:02<00:00, 167.10it/s]Loading weights:  95%|█████████▍| 378/399 [00:02<00:00, 164.46it/s]Loading weights: 100%|██████████| 399/399 [00:02<00:00, 152.79it/s]
+[transformers] loading configuration file generation_config.json from cache at /cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "temperature": 0.6,
+  "top_k": 20,
+  "top_p": 0.95
+}
+
+[infer] Qwen/Qwen3-8B | triviaqa | verbalized_primary
+triviaqa/verbalized_primary:   0%|          | 0/4 [00:00<?, ?it/s]triviaqa/verbalized_primary:  25%|██▌       | 1/4 [00:01<00:03,  1.14s/it]triviaqa/verbalized_primary:  50%|█████     | 2/4 [00:01<00:01,  1.20it/s]triviaqa/verbalized_primary:  75%|███████▌  | 3/4 [00:02<00:00,  1.31it/s]triviaqa/verbalized_primary: 100%|██████████| 4/4 [00:02<00:00,  1.50it/s]triviaqa/verbalized_primary: 100%|██████████| 4/4 [00:02<00:00,  1.35it/s]

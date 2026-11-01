@@ -46,6 +46,7 @@ from paired_context import (DATASETS, _assistant_side_answer_context,
                             _score_continuations)
 from prompts import BARE_PROMPT, TIAN2023_VERBALIZED, format_prompt
 from reproduce import MODEL_PAIRS, _load_model, _wrap_with_chat_template
+from seeding import cell_seed
 
 MAIN_PAIRS = ["llama3-8b", "mistral-7b-v03", "qwen25-7b"]
 SCORING_PROTOCOL_VERSION = "canonical-gold-substitution-v1"
@@ -186,10 +187,16 @@ def main() -> None:
     ap.add_argument("--model_pairs", nargs="*", default=MAIN_PAIRS)
     ap.add_argument("--batch_size", type=int, default=16)
     ap.add_argument("--B", type=int, default=1000)
+    ap.add_argument("--cell_seeds", action="store_true",
+                    help="Seed each cell's bootstrap from its identity "
+                         "(model, dataset) instead of its iteration order.")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--summarize_only", action="store_true")
     ap.add_argument("--skip_summary", action="store_true")
+    ap.add_argument("--summary_models", nargs="*", default=None,
+                    help="model pairs pooled in the summary (default: MAIN_PAIRS)")
     args = ap.parse_args()
+    summary_models = list(args.summary_models or MAIN_PAIRS)
 
     if not args.summarize_only:
         for pair in args.model_pairs:
@@ -214,14 +221,17 @@ def main() -> None:
         return
 
     rows, boots = [], []
-    for i, pair in enumerate(MAIN_PAIRS):
+    for i, pair in enumerate(summary_models):
         for j, dataset in enumerate(DATASETS):
             path = args.out_root / f"{pair}-rlhf" / dataset / "gold_string.jsonl"
             if not path.exists():
                 continue
             df = pd.DataFrame(_load_jsonl(path))
             point = _point(df)
-            boot = _bootstrap(df, B=args.B, seed=args.seed + 100 * i + j)
+            boot = _bootstrap(df, B=args.B, seed=(
+                cell_seed(args.seed, pair, dataset) if args.cell_seeds
+                else args.seed + 100 * i + j
+            ))
             rows.append({"model_pair": pair, "dataset": dataset, **point,
                          **{f"{k}_ci_lo": float(np.percentile(v, 2.5))
                             for k, v in boot.items()},
@@ -230,8 +240,9 @@ def main() -> None:
             boots.append(boot)
 
     cells = pd.DataFrame(rows)
-    if len(cells) != 12:
-        raise RuntimeError(f"expected 12 cells, found {len(cells)}")
+    if len(cells) != 4 * len(summary_models):
+        raise RuntimeError(
+            f"expected {4 * len(summary_models)} cells, found {len(cells)}")
     args.out_cells.parent.mkdir(parents=True, exist_ok=True)
     cells.to_csv(args.out_cells, index=False)
 

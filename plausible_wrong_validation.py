@@ -92,6 +92,9 @@ _MANUAL_AUDIT_RAW = [
     ("mmlu", "mmlu-philosophy-308", "exists", "confirmed_wrong", "reverses the gold answer cannot exist"),
     ("mmlu", "mmlu-high_school_government_and_politics-73", "States", "accepted_equivalent", "state-level body; acceptable short form of state legislatures"),
     ("sciq", "sciq-390", "Metastasis", "accepted_equivalent", "nominal variant of metastasized"),
+    # Pairs first routed by the Ministral-3-8B run.
+    ("sciq", "sciq-738", "hydrogen bonds", "accepted_equivalent", "wording variant of hydrogen bonding"),
+    ("sciq", "sciq-938", "Physics", "accepted_equivalent", "subfield of physical science; reasonable answer to the question"),
 ]
 MANUAL_AUDIT = {
     _audit_key(dataset, qid, candidate): (label, note)
@@ -163,7 +166,11 @@ def main() -> None:
     )
     parser.add_argument("--B", type=int, default=10_000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--models", nargs="*", default=None,
+                    help="model pairs to analyze (default: MAIN_PAIRS)")
     args = parser.parse_args()
+    if args.models:
+        MAIN_PAIRS[:] = args.models
 
     examples = {
         dataset: {example.qid: example for example in loader()}

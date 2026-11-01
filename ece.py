@@ -7,7 +7,7 @@ D2 scope:
 D7 extension plan (methodology Section 6.2):
 - KDE-ECE (Zhang et al. 2020, arXiv:2003.07329), via netcal or a local
   implementation.
-- KS-Cal (Gupta & Ramdas 2021, arXiv:2105.00601).
+- KS calibration error (Gupta et al. 2021, ICLR, arXiv:2006.12800).
 - Smoothed ECE (Blasiok & Nakkiran 2024, arXiv:2309.12236), using RBF kernel
   smoothing.
 
@@ -124,7 +124,7 @@ def ks_calibration(
     confidences: np.ndarray,
     correctness: np.ndarray,
 ) -> float:
-    """KS-Cal (Gupta & Ramdas 2021, arXiv:2105.00601).
+    """KS calibration error (Gupta et al. 2021, ICLR, arXiv:2006.12800).
 
     Sort by confidence, then normalize the maximum absolute cumulative
     deviation of (y - c) by N.

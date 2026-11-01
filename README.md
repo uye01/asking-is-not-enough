@@ -56,6 +56,118 @@ python reciprocal_control.py --source_mode bare_short --out_root results_recipro
 python mc_option_format_control.py
 ```
 
+## Five Models, Twenty Settings
+
+This setup adds Qwen3.5-9B (non-thinking mode) and Ministral-3-8B to the
+three 7--8B models. Ministral uses the official BF16 release
+(`mistralai/Ministral-3-8B-Instruct-2512-BF16`, loaded as an image-text model
+and given text only) with its released chat template, including the default
+system prompt.
+
+**Batch size.** Qwen3.5-9B gives different generations *and* different
+answer-span scores when inputs are padded, so all of its generation and
+scoring runs use `--batch_size 1`. Ministral-3-8B gives different generations
+under padding but the same scores (max difference .005), so its generation
+uses batch size 1 and its scoring uses the default 16. `reproduce.py` always
+generates one example at a time.
+
+**Per-model runs** write to model-specific roots (`results_qwen35/`,
+`results_ministral3/`, `results_paired_context_qwen35_bs1/`,
+`results_paired_context_ministral3/`, `results_gold_string_*`,
+`results_reciprocal_control_short_*`, `results_mc_option_control_*`,
+`results_provenance_*`). For example:
+
+```bash
+python reproduce.py --results_root results_ministral3 --model_pairs ministral3-8b --variants rlhf --prompt_modes verbalized_primary
+python paired_context.py --model_pairs ministral3-8b --variants rlhf --results_root results_ministral3 --out_root results_paired_context_ministral3 --skip_summary
+python paired_context.py --model_pairs qwen35-9b --variants rlhf --results_root results_qwen35 --out_root results_paired_context_qwen35_bs1 --batch_size 1 --skip_summary
+```
+
+The integer 0--100 check and the base-model check are run the same way for the
+two new models (`results_promptscale_*`, `results_base_*`), and are summarized
+with `WITH_CHECKS=1 ./run_naacl_summaries.sh`. As in the earlier version, the
+0--100 check scores only outputs with an explicit `Probability:` marker:
+
+```bash
+python reproduce.py --results_root results_promptscale_qwen35 --model_pairs qwen35-9b --variants rlhf --prompt_modes verbalized_abl_int
+python paired_context.py --model_pairs qwen35-9b --variants rlhf --results_root results_promptscale_qwen35 --out_root results_paired_context_promptscale_qwen35 --source_file verbalized_abl_int.jsonl --verb_spec abl_int --require_format_marker --batch_size 1 --skip_summary
+python reproduce.py --results_root results_base_qwen35 --model_pairs qwen35-9b --variants base --prompt_modes verbalized_primary
+python paired_context.py --model_pairs qwen35-9b --variants base --results_root results_base_qwen35 --out_root results_paired_context_base_qwen35 --batch_size 1 --skip_summary
+```
+
+**Larger-model check outside Qwen2.5.** `ministral3-14b`
+(`mistralai/Ministral-3-14B-Instruct-2512-BF16`) is run like the Qwen2.5-14B/32B
+checks: main generation plus same-answer scoring, into `results_ministral3_14b/`
+and `results_paired_context_ministral3_14b/`. Its scores do not depend on the
+batch size (max difference .004 on 64 items).
+
+**Instruction x marker decomposition.** `context_factorial.py` scores fixed
+answers on a 4 x 2 grid between the `Answer:` slot and the `Guess:` slot:
+instruction Q (bare question), S (answer-only instruction), C' (the confidence
+prompt with every mention of the probability deleted), C (the confidence
+prompt) crossed with an assistant-side `Answer:` or `Guess:` marker. Phase `a`
+uses the main answers and phase `b` the bare-origin answers of the reciprocal
+control. Two cells per phase are re-scored as a zero control and must match the
+stored values within 1e-3; context strings are checked byte for byte. Use the
+batch size of the original run (1 for Qwen3.5-9B in both phases and for
+Ministral-3-8B in phase `b`, 16 otherwise):
+
+```bash
+python context_factorial.py --phase a --model_pairs llama3-8b --batch_size 16
+python context_factorial.py --phase b --model_pairs qwen35-9b --batch_size 1
+./run_context_factorial_summaries.sh
+```
+
+**Staging.** The summaries read `*_5model/` directories that contain one
+symlink per model to its result directory, so the earlier result directories are
+never rewritten. `run_naacl_summaries.sh` then writes every 20-setting table
+as `results_csv/*_5model.csv`.
+
+**Options added for the five-model grid** (defaults reproduce the earlier tables):
+
+| Option | Scripts | Effect |
+|---|---|---|
+| `--models`, `--main_models`, `--summary_models` | most summary scripts | choose the models summarized |
+| `--main_group` | `paired_context.py` | name of the pooled main group |
+| `--specs`, `--suffix` | `additional_paired_analysis.py` | analysis subset and output-name suffix |
+| `--run_pairs` | `provenance.py` | models to run; the others only supply distractors |
+| `--n_settings` | `protocol_ambiguity.py` | denominator printed in the summary |
+| `--group` | `fig_context_shift.py` | analysis group to plot; `main_5model` draws the twenty-setting figure |
+| `--ci` | `fig_context_shift.py` | draw the 95% interval of each context-specific gap |
+| `--shift_titles` | `fig_context_shift.py` | panel titles give the mean shift and the number of settings whose interval excludes zero |
+| `--summarize --ece_only` | `context_factorial.py` | point estimates of the 10-bin ECE change for each decomposition contrast (`context_factorial_ece_*_5model.csv`); the bootstrap summaries are untouched |
+| `--cell_seeds` | `paired_context.py`, `reciprocal_control.py`, `gold_string_scoring.py`, `mc_option_format_control.py`, `origin_slot_interaction.py`, `additional_paired_analysis.py` | seed each cell's bootstrap from its identity (`seeding.py`) instead of its position, so adding a model does not move existing intervals |
+
+`alt_baseline_shift.py` measures the context shift from the answer-only
+instruction (decomposition cell `S_A`) to the `Guess:` slot, with per-setting
+paired bootstrap intervals, from the stored decomposition scores
+(`alt_baseline_shift_{cells,macro}_5model.csv`; about 45 minutes on CPU).
+The same script gives the boundary step (bare turn to `Answer:` slot) with
+intervals: `--root results_paired_context_5model --file paired_context.jsonl
+--src_field tspan_bare_same_answer --tgt_field
+tspan_bare_assistant_slot_same_answer --tag boundary --out_cells
+results_csv/boundary_shift_cells_5model.csv --out_macro
+results_csv/boundary_shift_macro_5model.csv`.  `--workers` runs the twenty
+settings in parallel.  The link from the `Answer:` slot to the answer-only
+context (decomposition cells `Q_A` to `S_A`) uses `--src Q_A --tgt S_A --tag
+chain_answer_to_answeronly --out_cells
+results_csv/chain_answer_to_answeronly_cells_5model.csv --out_macro
+results_csv/chain_answer_to_answeronly_macro_5model.csv`.
+`canonical_gold_analysis.py` also writes the strict part of the
+gold-not-higher fraction (`fraction_gold_lt_plausible_wrong_audited`), so the
+rest are ties.
+
+The per-setting context-shift figure is drawn with:
+
+```bash
+python fig_context_shift.py --cells results_csv/paired_context_cells_5model.csv \
+  --group main_5model --ci --shift_titles --out figures/context_shift_5model.pdf
+```
+
+The main tables use `--cell_seeds` with 10,000 resamples. Without
+`--cell_seeds`, a cell's seed is its position in the iteration order, which is
+how the earlier tables were produced.
+
 ## Key Outputs
 
 - `results_paired_context/<model>/<dataset>/paired_context.jsonl`: same-answer, slot-aligned per-example scores.
@@ -85,19 +197,23 @@ retroactively.
 
 ## Released Artifacts and Dataset Licences
 
-The supplement ships the inference and analysis code, the prompt templates
-(`prompts.py`), the confidence parser (`parse_verbalized.py`), and
-`results_provenance/` — the prefilled-answer records behind the
-supplied-answer analysis. It does **not** ship `results/` (raw generations) or
-`results_csv/` (aggregate tables).
+The software supplement ships the inference and analysis code, the prompt
+templates (`prompts.py`), and the confidence parser (`parse_verbalized.py`).
+The per-example outputs (model generations, parsed answers and probabilities,
+correctness labels, token scores, the supplied-answer records) and the
+aggregate tables (`results_csv/*_5model.csv`) are in the separate data
+supplement, together with the larger-model checks (Qwen2.5-14B, 32B, and 72B;
+Ministral-3-14B) and their tables (`paired_context_*_72b.csv`,
+`paired_context_*_ministral3_14b.csv`). The data supplement's `README.md`
+maps each directory to the script that produced it. The `results*/` and `results_csv/` paths in the commands below refer to the
+layout of that data supplement.
 
-`results_provenance/` is laid out as `<model>-rlhf/<dataset>/<condition>.jsonl`
-over four models (`llama3-8b`, `mistral-7b-v03`, `qwen25-7b`, `qwen25-14b`),
-four datasets, and three conditions (`forced_gold`, `forced_distractor`,
-`self_resupplied`) — 48 files — plus `forced_canonical_gold.jsonl` for the
-three 7--8B models on TriviaQA, 51 files in total. Each record carries `qid`, `question`,
-`condition`, `forced_guess`, `forced_guess_correct`, `distractor_source`,
-`raw_output`, and `parsed_confidence`.
+The supplied-answer records (`results_provenance_5model/`) are laid out as
+`<model>-rlhf/<dataset>/<condition>.jsonl` over five models, four datasets, and
+the conditions `forced_gold`, `forced_distractor`, and `self_resupplied`, plus
+`forced_canonical_gold.jsonl` for TriviaQA. Each record carries `qid`,
+`question`, `condition`, `forced_guess`, `forced_guess_correct`,
+`distractor_source`, `raw_output`, and `parsed_confidence`.
 
 These records embed the source question text, so the terms of the original
 benchmarks carry over. The evaluation sets are used as published:
@@ -109,13 +225,14 @@ benchmarks carry over. The evaluation sets are used as published:
 | TruthfulQA | `truthfulqa/truthful_qa` (`generation`, validation) |
 | MMLU | `cais/mmlu` (test) |
 
-SciQ is published under CC BY-NC 3.0, TruthfulQA under Apache-2.0, and MMLU
-under the MIT licence. Anyone reusing `results_provenance/` should note in
+SciQ is published under CC BY-NC 3.0, TruthfulQA under Apache-2.0, MMLU
+under the MIT licence, and the TriviaQA repository under Apache-2.0. Anyone reusing the data supplement should note in
 particular that the SciQ records inherit a **non-commercial** restriction and
 require attribution to the original authors. Records for any dataset can be
 reduced to `qid` and re-joined against the original release if only the model
 outputs are needed.
 
-The prefilled wrong answers are model-generated and may contain false
+The model outputs, including the prefilled wrong answers, are
+model-generated and unfiltered, and may contain false or objectionable
 statements. They exist to reproduce the reported measurements and should not
 be treated as a factual resource.

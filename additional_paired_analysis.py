@@ -31,6 +31,7 @@ from sklearn.metrics import brier_score_loss, roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 from ece import expected_calibration_error
+from seeding import cell_seed
 
 
 MODEL_TAGS = [
@@ -174,7 +175,7 @@ def sign_flip(a: float, b: float) -> bool:
 
 def risk_coverage(
     specs: list[AnalysisSpec], out_cells: Path, out_macro: Path,
-    bootstrap: int, seed: int,
+    bootstrap: int, seed: int, cell_seeds: bool = False,
 ) -> None:
     rows: list[dict] = []
     samples: dict[str, list[dict[str, np.ndarray]]] = {}
@@ -201,7 +202,8 @@ def risk_coverage(
                 }
 
                 rng = np.random.default_rng(
-                    seed + len(rows) * 1009
+                    cell_seed(seed, spec.analysis_id, tag, dataset)
+                    if cell_seeds else seed + len(rows) * 1009
                 )
                 keys = [
                     "aurc_verb",
@@ -573,7 +575,19 @@ def main() -> None:
     parser.add_argument("--folds", type=int, default=5)
     parser.add_argument("--repeats", type=int, default=10)
     parser.add_argument("--seed", type=int, default=20260803)
+    parser.add_argument("--cell_seeds", action="store_true",
+                        help="Seed each cell's bootstrap from its identity "
+                             "(analysis, model, dataset) instead of its "
+                             "iteration order.")
+    parser.add_argument("--models", nargs="*", default=None,
+                        help="Model tags to analyze (default: MODEL_TAGS).")
+    parser.add_argument("--specs", nargs="*", default=None,
+                        help="Analysis ids to run (default: all four).")
+    parser.add_argument("--suffix", default="",
+                        help="Appended to every output filename stem.")
     args = parser.parse_args()
+    if args.models:
+        MODEL_TAGS[:] = args.models
 
     validate_tie_aware_aurc()
     specs = [
@@ -614,17 +628,24 @@ def main() -> None:
             "tspan_prompted_same_answer",
         ),
     ]
+    if args.specs:
+        unknown = set(args.specs) - {s.analysis_id for s in specs}
+        if unknown:
+            raise ValueError(f"unknown analysis ids: {sorted(unknown)}")
+        specs = [s for s in specs if s.analysis_id in args.specs]
+    sfx = args.suffix
     risk_coverage(
         specs,
-        args.out_root / "risk_coverage_cells.csv",
-        args.out_root / "risk_coverage_macro.csv",
+        args.out_root / f"risk_coverage_cells{sfx}.csv",
+        args.out_root / f"risk_coverage_macro{sfx}.csv",
         args.bootstrap,
         args.seed,
+        cell_seeds=args.cell_seeds,
     )
     calibration_transfer(
         specs,
-        args.out_root / "calibration_transfer_cells.csv",
-        args.out_root / "calibration_transfer_macro.csv",
+        args.out_root / f"calibration_transfer_cells{sfx}.csv",
+        args.out_root / f"calibration_transfer_macro{sfx}.csv",
         args.folds,
         args.repeats,
         args.seed,
@@ -632,8 +653,8 @@ def main() -> None:
     format_subset(
         args.paired_root,
         args.raw_root,
-        args.out_root / "format_subset_cells.csv",
-        args.out_root / "format_subset_macro.csv",
+        args.out_root / f"format_subset_cells{sfx}.csv",
+        args.out_root / f"format_subset_macro{sfx}.csv",
     )
     print("[done] additional paired analyses written to", args.out_root)
 

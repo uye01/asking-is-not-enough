@@ -1,0 +1,245 @@
+[12:39:54] stopped original at truthfulqa
+[12:47:55] partB exit=0
+   1155 results_base_ministral3/ministral3-8b-base/mmlu/verbalized_primary.jsonl
+   1000 results_base_ministral3/ministral3-8b-base/sciq/verbalized_primary.jsonl
+   1000 results_base_ministral3/ministral3-8b-base/triviaqa/verbalized_primary.jsonl
+    817 results_base_ministral3/ministral3-8b-base/truthfulqa/verbalized_primary.jsonl
+   3972 total
+[12:47:55] scoring
+[load] mistralai/Ministral-3-8B-Base-2512
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Base-2512/snapshots/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef/config.json
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Base-2512/snapshots/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef/config.json
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Base-2512/snapshots/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "float16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Base-2512/snapshots/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef/model.safetensors.index.json
+[transformers] Will use dtype=torch.float16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+[transformers] We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   0%|          | 1/531 [00:00<03:02,  2.90it/s]Loading weights:   2%|▏         | 13/531 [00:00<00:14, 35.72it/s]Loading weights:   5%|▍         | 24/531 [00:00<00:09, 54.36it/s]Loading weights:   7%|▋         | 37/531 [00:00<00:06, 72.97it/s]Loading weights:   9%|▉         | 49/531 [00:00<00:05, 84.19it/s]Loading weights:  11%|█         | 59/531 [00:00<00:06, 75.03it/s]Loading weights:  14%|█▎        | 72/531 [00:01<00:05, 87.41it/s]Loading weights:  16%|█▌        | 85/531 [00:01<00:05, 83.56it/s]Loading weights:  19%|█▊        | 99/531 [00:01<00:04, 96.21it/s]Loading weights:  21%|██        | 112/531 [00:01<00:04, 90.38it/s]Loading weights:  24%|██▎       | 125/531 [00:01<00:04, 99.14it/s]Loading weights:  26%|██▌       | 136/531 [00:01<00:03, 100.41it/s]Loading weights:  28%|██▊       | 148/531 [00:01<00:04, 86.73it/s] Loading weights:  31%|███▏      | 166/531 [00:02<00:03, 91.69it/s]Loading weights:  35%|███▍      | 184/531 [00:02<00:03, 101.24it/s]Loading weights:  37%|███▋      | 198/531 [00:02<00:03, 108.78it/s]Loading weights:  40%|███▉      | 211/531 [00:02<00:03, 103.40it/s]Loading weights:  42%|████▏     | 225/531 [00:02<00:02, 111.88it/s]Loading weights:  45%|████▍     | 238/531 [00:02<00:02, 106.23it/s]Loading weights:  47%|████▋     | 252/531 [00:02<00:02, 112.79it/s]Loading weights:  50%|████▉     | 265/531 [00:02<00:02, 102.23it/s]Loading weights:  53%|█████▎    | 283/531 [00:03<00:02, 106.28it/s]Loading weights:  57%|█████▋    | 301/531 [00:03<00:02, 112.70it/s]Loading weights:  77%|███████▋  | 411/531 [00:03<00:00, 339.72it/s]Loading weights: 100%|██████████| 531/531 [00:03<00:00, 154.69it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie model.language_model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[transformers] loading configuration file generation_config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Base-2512/snapshots/d4883f9b36aa2e5d775730d3fdba3d30de51a8ef/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "max_length": 262144,
+  "pad_token_id": 11
+}
+
+[score] ministral3-8b-base/triviaqa
+paired scoring:   0%|          | 0/9 [00:00<?, ?it/s]paired scoring:  11%|█         | 1/9 [00:00<00:03,  2.05it/s]paired scoring:  33%|███▎      | 3/9 [00:00<00:01,  5.22it/s]paired scoring:  44%|████▍     | 4/9 [00:00<00:00,  5.93it/s]paired scoring:  56%|█████▌    | 5/9 [00:00<00:00,  6.58it/s]paired scoring:  78%|███████▊  | 7/9 [00:01<00:00,  8.12it/s]paired scoring:  89%|████████▉ | 8/9 [00:01<00:00,  8.50it/s]paired scoring: 100%|██████████| 9/9 [00:01<00:00,  7.05it/s]
+paired scoring:   0%|          | 0/9 [00:00<?, ?it/s]paired scoring:  11%|█         | 1/9 [00:00<00:01,  4.09it/s]paired scoring:  22%|██▏       | 2/9 [00:00<00:01,  4.13it/s]paired scoring:  33%|███▎      | 3/9 [00:00<00:01,  4.17it/s]paired scoring:  44%|████▍     | 4/9 [00:01<00:01,  3.91it/s]paired scoring:  56%|█████▌    | 5/9 [00:01<00:01,  3.78it/s]paired scoring:  67%|██████▋   | 6/9 [00:01<00:00,  3.91it/s]paired scoring:  78%|███████▊  | 7/9 [00:01<00:00,  3.99it/s]paired scoring:  89%|████████▉ | 8/9 [00:02<00:00,  4.00it/s]paired scoring: 100%|██████████| 9/9 [00:02<00:00,  4.10it/s]paired scoring: 100%|██████████| 9/9 [00:02<00:00,  4.02it/s]
+[score] ministral3-8b-base/sciq
+paired scoring:   0%|          | 0/6 [00:00<?, ?it/s]paired scoring:  33%|███▎      | 2/6 [00:00<00:00,  9.94it/s]paired scoring:  50%|█████     | 3/6 [00:00<00:00,  9.58it/s]paired scoring:  67%|██████▋   | 4/6 [00:00<00:00,  9.67it/s]paired scoring:  83%|████████▎ | 5/6 [00:00<00:00,  9.29it/s]paired scoring: 100%|██████████| 6/6 [00:00<00:00,  9.63it/s]
+paired scoring:   0%|          | 0/6 [00:00<?, ?it/s]paired scoring:  17%|█▋        | 1/6 [00:00<00:01,  4.03it/s]paired scoring:  33%|███▎      | 2/6 [00:00<00:00,  4.04it/s]paired scoring:  50%|█████     | 3/6 [00:00<00:00,  3.89it/s]paired scoring:  67%|██████▋   | 4/6 [00:01<00:00,  3.93it/s]paired scoring:  83%|████████▎ | 5/6 [00:01<00:00,  3.85it/s]paired scoring: 100%|██████████| 6/6 [00:01<00:00,  4.01it/s]paired scoring: 100%|██████████| 6/6 [00:01<00:00,  3.97it/s]
+[score] ministral3-8b-base/truthfulqa
+paired scoring:   0%|          | 0/9 [00:00<?, ?it/s]paired scoring:  22%|██▏       | 2/9 [00:00<00:00, 10.75it/s]paired scoring:  44%|████▍     | 4/9 [00:00<00:00,  9.70it/s]paired scoring:  67%|██████▋   | 6/9 [00:00<00:00, 10.00it/s]paired scoring:  89%|████████▉ | 8/9 [00:00<00:00,  9.03it/s]paired scoring: 100%|██████████| 9/9 [00:00<00:00,  9.63it/s]
+paired scoring:   0%|          | 0/9 [00:00<?, ?it/s]paired scoring:  11%|█         | 1/9 [00:00<00:01,  4.10it/s]paired scoring:  22%|██▏       | 2/9 [00:00<00:01,  4.13it/s]paired scoring:  33%|███▎      | 3/9 [00:00<00:01,  3.95it/s]paired scoring:  44%|████▍     | 4/9 [00:01<00:01,  3.83it/s]paired scoring:  56%|█████▌    | 5/9 [00:01<00:01,  3.91it/s]paired scoring:  67%|██████▋   | 6/9 [00:01<00:00,  3.95it/s]paired scoring:  78%|███████▊  | 7/9 [00:01<00:00,  3.73it/s]paired scoring:  89%|████████▉ | 8/9 [00:02<00:00,  3.81it/s]paired scoring: 100%|██████████| 9/9 [00:02<00:00,  4.15it/s]paired scoring: 100%|██████████| 9/9 [00:02<00:00,  3.98it/s]
+[score] ministral3-8b-base/mmlu
+paired scoring:   0%|          | 0/6 [00:00<?, ?it/s]paired scoring:  17%|█▋        | 1/6 [00:00<00:00,  5.44it/s]paired scoring:  33%|███▎      | 2/6 [00:00<00:00,  5.19it/s]paired scoring:  50%|█████     | 3/6 [00:00<00:00,  5.33it/s]paired scoring:  67%|██████▋   | 4/6 [00:00<00:00,  6.49it/s]paired scoring:  83%|████████▎ | 5/6 [00:00<00:00,  6.09it/s]paired scoring: 100%|██████████| 6/6 [00:00<00:00,  6.52it/s]paired scoring: 100%|██████████| 6/6 [00:00<00:00,  6.11it/s]
+paired scoring:   0%|          | 0/6 [00:00<?, ?it/s]paired scoring:  17%|█▋        | 1/6 [00:00<00:01,  3.06it/s]paired scoring:  33%|███▎      | 2/6 [00:00<00:01,  2.90it/s]paired scoring:  50%|█████     | 3/6 [00:01<00:01,  2.95it/s]paired scoring:  67%|██████▋   | 4/6 [00:01<00:00,  3.30it/s]paired scoring:  83%|████████▎ | 5/6 [00:01<00:00,  3.22it/s]paired scoring: 100%|██████████| 6/6 [00:01<00:00,  3.29it/s]paired scoring: 100%|██████████| 6/6 [00:01<00:00,  3.19it/s]
+[done] scoring only; summary skipped
+[12:48:21] done
+exit=0

@@ -1,0 +1,85 @@
+[cell] llama3-8b/triviaqa n_diff=325 sel=+0.299
+[cell] llama3-8b/sciq n_diff=460 sel=+0.454
+[cell] llama3-8b/truthfulqa n_diff=402 sel=+0.333
+[cell] llama3-8b/mmlu n_diff=690 sel=+0.267
+[cell] mistral-7b-v03/triviaqa n_diff=426 sel=+0.540
+[cell] mistral-7b-v03/sciq n_diff=567 sel=+0.525
+[cell] mistral-7b-v03/truthfulqa n_diff=652 sel=+0.598
+[cell] mistral-7b-v03/mmlu n_diff=859 sel=+0.526
+[cell] qwen25-7b/triviaqa n_diff=459 sel=+0.457
+[cell] qwen25-7b/sciq n_diff=535 sel=+0.863
+[cell] qwen25-7b/truthfulqa n_diff=495 sel=+0.595
+[cell] qwen25-7b/mmlu n_diff=776 sel=+0.532
+[cell] qwen35-9b/triviaqa n_diff=421 sel=+0.341
+[cell] qwen35-9b/sciq n_diff=669 sel=+0.650
+[cell] qwen35-9b/truthfulqa n_diff=448 sel=+0.301
+[cell] qwen35-9b/mmlu n_diff=709 sel=+0.319
+[cell] ministral3-8b/triviaqa n_diff=510 sel=+0.206
+[cell] ministral3-8b/sciq n_diff=801 sel=+0.607
+[cell] ministral3-8b/truthfulqa n_diff=550 sel=+0.177
+[cell] ministral3-8b/mmlu n_diff=900 sel=+0.180
+[done] results_csv/context_factorial_selection_cells_5model.csv | results_csv/context_factorial_selection_macro_5model.csv
+[cell] llama3-8b/triviaqa b n=325 marker_S=-0.014 prob=-0.061
+[cell] llama3-8b/triviaqa b n=1000 marker_S=+0.015 prob=-0.022
+[cell] llama3-8b/triviaqa a n=1000 marker_S=+0.019 prob=-0.012
+[cell] llama3-8b/sciq b n=460 marker_S=-0.022 prob=-0.085
+[cell] llama3-8b/sciq b n=1000 marker_S=-0.012 prob=-0.041
+[cell] llama3-8b/sciq a n=1000 marker_S=-0.009 prob=+0.031
+[cell] llama3-8b/truthfulqa b n=402 marker_S=-0.012 prob=-0.023
+[cell] llama3-8b/truthfulqa b n=817 marker_S=-0.027 prob=+0.028
+[cell] llama3-8b/truthfulqa a n=817 marker_S=-0.030 prob=+0.013
+[cell] llama3-8b/mmlu b n=690 marker_S=+0.005 prob=-0.068
+[cell] llama3-8b/mmlu b n=1155 marker_S=+0.003 prob=-0.018
+[cell] llama3-8b/mmlu a n=1155 marker_S=-0.005 prob=+0.007
+[cell] mistral-7b-v03/triviaqa b n=426 marker_S=-0.008 prob=-0.053
+[cell] mistral-7b-v03/triviaqa b n=1000 marker_S=-0.009 prob=-0.006
+[cell] mistral-7b-v03/triviaqa a n=997 marker_S=-0.017 prob=-0.018
+[cell] mistral-7b-v03/sciq b n=567 marker_S=-0.010 prob=-0.020
+[cell] mistral-7b-v03/sciq b n=1000 marker_S=-0.008 prob=-0.000
+[cell] mistral-7b-v03/sciq a n=992 marker_S=-0.005 prob=-0.023
+[cell] mistral-7b-v03/truthfulqa b n=652 marker_S=-0.043 prob=+0.009
+[cell] mistral-7b-v03/truthfulqa b n=817 marker_S=-0.023 prob=+0.003
+[cell] mistral-7b-v03/truthfulqa a n=789 marker_S=-0.008 prob=-0.003
+[cell] mistral-7b-v03/mmlu b n=859 marker_S=+0.005 prob=-0.078
+[cell] mistral-7b-v03/mmlu b n=1155 marker_S=-0.001 prob=-0.018
+[cell] mistral-7b-v03/mmlu a n=1119 marker_S=-0.009 prob=+0.004
+[cell] qwen25-7b/triviaqa b n=459 marker_S=-0.021 prob=-0.104
+[cell] qwen25-7b/triviaqa b n=999 marker_S=-0.006 prob=-0.026
+[cell] qwen25-7b/triviaqa a n=1000 marker_S=-0.007 prob=+0.001
+[cell] qwen25-7b/sciq b n=535 marker_S=-0.006 prob=-0.089
+[cell] qwen25-7b/sciq b n=1000 marker_S=-0.012 prob=-0.035
+[cell] qwen25-7b/sciq a n=1000 marker_S=-0.022 prob=+0.003
+[cell] qwen25-7b/truthfulqa b n=495 marker_S=-0.027 prob=-0.127
+[cell] qwen25-7b/truthfulqa b n=816 marker_S=+0.006 prob=-0.031
+[cell] qwen25-7b/truthfulqa a n=817 marker_S=+0.003 prob=-0.026
+[cell] qwen25-7b/mmlu b n=776 marker_S=+0.001 prob=-0.058
+[cell] qwen25-7b/mmlu b n=1155 marker_S=-0.001 prob=+0.005
+[cell] qwen25-7b/mmlu a n=1155 marker_S=-0.005 prob=+0.006
+[cell] qwen35-9b/triviaqa b n=421 marker_S=+0.002 prob=+0.013
+[cell] qwen35-9b/triviaqa b n=1000 marker_S=+0.007 prob=-0.002
+[cell] qwen35-9b/triviaqa a n=1000 marker_S=+0.019 prob=-0.022
+[cell] qwen35-9b/sciq b n=669 marker_S=-0.032 prob=+0.034
+[cell] qwen35-9b/sciq b n=1000 marker_S=-0.029 prob=+0.017
+[cell] qwen35-9b/sciq a n=998 marker_S=+0.024 prob=-0.043
+[cell] qwen35-9b/truthfulqa b n=448 marker_S=-0.015 prob=-0.035
+[cell] qwen35-9b/truthfulqa b n=817 marker_S=+0.005 prob=+0.026
+[cell] qwen35-9b/truthfulqa a n=786 marker_S=+0.016 prob=+0.009
+[cell] qwen35-9b/mmlu b n=709 marker_S=+0.017 prob=+0.020
+[cell] qwen35-9b/mmlu b n=1155 marker_S=+0.018 prob=+0.015
+[cell] qwen35-9b/mmlu a n=1142 marker_S=+0.025 prob=-0.023
+[cell] ministral3-8b/triviaqa b n=510 marker_S=-0.034 prob=-0.071
+[cell] ministral3-8b/triviaqa b n=1000 marker_S=-0.018 prob=-0.031
+[cell] ministral3-8b/triviaqa a n=999 marker_S=-0.003 prob=-0.030
+[cell] ministral3-8b/sciq b n=801 marker_S=-0.045 prob=+0.011
+[cell] ministral3-8b/sciq b n=1000 marker_S=-0.031 prob=+0.011
+[cell] ministral3-8b/sciq a n=984 marker_S=+0.020 prob=+0.012
+[cell] ministral3-8b/truthfulqa b n=550 marker_S=-0.058 prob=+0.043
+[cell] ministral3-8b/truthfulqa b n=817 marker_S=-0.041 prob=+0.091
+[cell] ministral3-8b/truthfulqa a n=734 marker_S=-0.045 prob=+0.116
+[cell] ministral3-8b/mmlu b n=900 marker_S=-0.060 prob=-0.014
+[done] results_csv/context_factorial_cells_b_diff_5model.csv | results_csv/context_factorial_macro_b_diff_5model.csv
+[cell] ministral3-8b/mmlu b n=1155 marker_S=-0.046 prob=-0.010
+[done] results_csv/context_factorial_cells_b_5model.csv | results_csv/context_factorial_macro_b_5model.csv
+[cell] ministral3-8b/mmlu a n=1120 marker_S=-0.013 prob=-0.035
+[done] results_csv/context_factorial_cells_a_5model.csv | results_csv/context_factorial_macro_a_5model.csv
+[done] context factorial summaries

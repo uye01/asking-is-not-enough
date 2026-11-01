@@ -24,7 +24,12 @@ from pathlib import Path
 from typing import Iterable
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import (
+    AutoConfig,
+    AutoModelForCausalLM,
+    AutoModelForImageTextToText,
+    AutoTokenizer,
+)
 from tqdm import tqdm
 
 from datasets_loader import QAExample, iter_examples, all_dataset_names
@@ -77,6 +82,31 @@ MODEL_PAIRS = {
     "qwen25-72b": {
         "rlhf": "Qwen/Qwen2.5-72B-Instruct",
     },
+    # Newer-generation reproduction of
+    # the main grid. Non-thinking mode (enable_thinking=False in
+    # _wrap_with_chat_template keeps the answer slot clean).
+    "qwen3-8b": {
+        "rlhf": "Qwen/Qwen3-8B",
+    },
+    # Qwen3.5-9B is a recent family; it ships a matching base
+    # checkpoint, so it can also serve the base-pair check if needed.
+    "qwen35-9b": {
+        "base": "Qwen/Qwen3.5-9B-Base",
+        "rlhf": "Qwen/Qwen3.5-9B",
+    },
+    # A recent non-Qwen family in the main grid.  The
+    # official BF16 release is used because the default repo ships FP8
+    # weights, which A100s cannot run natively.  The checkpoint is a
+    # vision-language model; it is loaded as such and given text only.
+    "ministral3-8b": {
+        "base": "mistralai/Ministral-3-8B-Base-2512",
+        "rlhf": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+    },
+    # A recent larger check outside
+    # Qwen2.5.  Instruct-only, BF16 release; same family as ministral3-8b.
+    "ministral3-14b": {
+        "rlhf": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+    },
 }
 
 
@@ -113,7 +143,13 @@ def _load_model(model_id: str, dtype=torch.float16):
         kwargs["torch_dtype"] = torch.bfloat16
     else:
         kwargs["torch_dtype"] = dtype
-    model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
+    config = AutoConfig.from_pretrained(model_id, trust_remote_code=False)
+    if config.model_type == "mistral3":
+        # Ministral 3 ships as Mistral3ForConditionalGeneration; with text-only
+        # input it is a causal LM over the same token sequence.
+        model = AutoModelForImageTextToText.from_pretrained(model_id, **kwargs)
+    else:
+        model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs)
     model.eval()
     return tokenizer, model
 
@@ -126,10 +162,14 @@ def _wrap_with_chat_template(tokenizer, prompt: str) -> str:
     text fixed; this wrapper only adapts the in-context format for RLHF models.
     """
     if getattr(tokenizer, "chat_template", None):
+        # enable_thinking=False disables Qwen3's reasoning block, which would
+        # otherwise occupy the answer slot; templates that do not reference
+        # the variable (all pre-Qwen3 models here) render identically.
         return tokenizer.apply_chat_template(
             [{"role": "user", "content": prompt}],
             add_generation_prompt=True,
             tokenize=False,
+            enable_thinking=False,
         )
     return prompt
 

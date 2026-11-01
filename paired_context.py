@@ -46,6 +46,7 @@ from ece import expected_calibration_error, kde_ece, ks_calibration, smoothed_ec
 from prompts import (BARE_PROMPT, TIAN2023_VERBALIZED, VERBALIZED_CONDITIONS,
                      format_prompt)
 from reproduce import MODEL_PAIRS, _load_model, _wrap_with_chat_template
+from seeding import cell_seed
 
 
 DATASETS = ["triviaqa", "sciq", "truthfulqa", "mmlu"]
@@ -472,8 +473,14 @@ def parse_tag(tag: str) -> tuple[str, str]:
     return tag.rsplit("-", 1)
 
 
+MAIN_GROUP_MODELS = ("llama3-8b", "mistral-7b-v03", "qwen25-7b")
+
+
 def summarize(out_root: Path, out_cells: Path, out_macro: Path,
-              B: int, seed: int) -> None:
+              B: int, seed: int,
+              main_models: tuple[str, ...] = MAIN_GROUP_MODELS,
+              main_group: str = "main_7_8b",
+              cell_seeds: bool = False) -> None:
     rows, boot_by_group = [], {}
     for path in sorted(out_root.glob("*/*/paired_context.jsonl")):
         tag = path.parents[1].name
@@ -487,11 +494,11 @@ def summarize(out_root: Path, out_cells: Path, out_macro: Path,
         ):
             raise RuntimeError(f"stale or incomplete scoring protocol: {path}")
         point = _point_metrics(records)
-        boot = _bootstrap(records, B=B, seed=seed + len(rows))
+        boot = _bootstrap(records, B=B, seed=(
+            cell_seed(seed, tag, dataset) if cell_seeds else seed + len(rows)
+        ))
         analysis_group = (
-            "main_7_8b"
-            if model_pair in {"llama3-8b", "mistral-7b-v03", "qwen25-7b"}
-            else model_pair
+            main_group if model_pair in main_models else model_pair
         )
         rows.append({
             "model_pair": model_pair,
@@ -505,8 +512,8 @@ def summarize(out_root: Path, out_cells: Path, out_macro: Path,
 
     cells = pd.DataFrame(rows).sort_values(["variant", "model_pair", "dataset"])
     expected = {
-        ("main_7_8b", "rlhf"): 12,
-        ("main_7_8b", "base"): 12,
+        (main_group, "rlhf"): 4 * len(main_models),
+        (main_group, "base"): 4 * len(main_models),
         ("qwen25-14b", "rlhf"): 4,
         ("qwen25-32b", "rlhf"): 4,
         ("qwen25-72b", "rlhf"): 4,
@@ -584,7 +591,14 @@ def main() -> None:
     ap.add_argument("--B", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--main_models", nargs="*", default=list(MAIN_GROUP_MODELS),
+                    help="Model pairs pooled into the main macro group.")
+    ap.add_argument("--main_group", default="main_7_8b",
+                    help="Name of the pooled main analysis group.")
     ap.add_argument("--summarize_only", action="store_true")
+    ap.add_argument("--cell_seeds", action="store_true",
+                    help="Seed each cell's bootstrap from its identity "
+                         "(model, dataset) instead of its iteration order.")
     ap.add_argument("--skip_summary", action="store_true",
                     help="Score cells only; run summarize in a later pass.")
     ap.add_argument("--source_file", default="verbalized_primary.jsonl",
@@ -629,7 +643,9 @@ def main() -> None:
         print("[done] scoring only; summary skipped")
         return
 
-    summarize(args.out_root, args.out_cells, args.out_macro, B=args.B, seed=args.seed)
+    summarize(args.out_root, args.out_cells, args.out_macro, B=args.B, seed=args.seed,
+              main_models=tuple(args.main_models), main_group=args.main_group,
+              cell_seeds=args.cell_seeds)
     print(f"[done] {args.out_cells} | {args.out_macro}")
 
 

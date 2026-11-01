@@ -1,6 +1,6 @@
 """Exp1 — Protocol variance decomposition (no re-inference).
 
-LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+LEGACY.  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
 
 Question: does a protocol choice move the verbalized-vs-token ECE gap
 (g) by as much as changing the model family or dataset?

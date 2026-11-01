@@ -1,0 +1,232 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/f6fae9795746f63c9be8344932f01275f3c63734/config.json
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] The tokenizer you are loading from 'mistralai/Ministral-3-8B-Instruct-2512-BF16' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/f6fae9795746f63c9be8344932f01275f3c63734/config.json
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] loading configuration file config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/f6fae9795746f63c9be8344932f01275f3c63734/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Mistral3Config {
+  "architectures": [
+    "Mistral3ForConditionalGeneration"
+  ],
+  "dtype": "float16",
+  "image_token_index": 10,
+  "model_type": "mistral3",
+  "multimodal_projector_bias": false,
+  "projector_hidden_act": "gelu",
+  "spatial_merge_size": 2,
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": 1,
+    "eos_token_id": 2,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "hidden_size": 4096,
+    "initializer_range": 0.02,
+    "intermediate_size": 14336,
+    "max_position_embeddings": 262144,
+    "model_type": "ministral3",
+    "num_attention_heads": 32,
+    "num_hidden_layers": 34,
+    "num_key_value_heads": 8,
+    "pad_token_id": 11,
+    "rms_norm_eps": 1e-05,
+    "rope_parameters": {
+      "beta_fast": 32.0,
+      "beta_slow": 1.0,
+      "factor": 16.0,
+      "llama_4_scaling_beta": 0.1,
+      "mscale": 1.0,
+      "mscale_all_dim": 1.0,
+      "original_max_position_embeddings": 16384,
+      "rope_theta": 1000000.0,
+      "rope_type": "yarn",
+      "type": "yarn"
+    },
+    "sliding_window": null,
+    "tie_word_embeddings": false,
+    "use_cache": true,
+    "vocab_size": 131072
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.8.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "head_dim": 64,
+    "hidden_act": "silu",
+    "hidden_size": 1024,
+    "image_size": 1540,
+    "initializer_range": 0.02,
+    "intermediate_size": 4096,
+    "model_type": "pixtral",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "default"
+    }
+  },
+  "vision_feature_layer": -1
+}
+
+[transformers] loading weights file model.safetensors from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/f6fae9795746f63c9be8344932f01275f3c63734/model.safetensors.index.json
+[transformers] Will use dtype=torch.float16 as defined in model's config object
+[transformers] Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+[transformers] We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+Loading weights:   0%|          | 0/531 [00:00<?, ?it/s]Loading weights:   0%|          | 1/531 [00:00<04:24,  2.00it/s]Loading weights:   2%|▏         | 13/531 [00:00<00:20, 25.68it/s]Loading weights:   5%|▌         | 27/531 [00:00<00:10, 48.37it/s]Loading weights:   8%|▊         | 40/531 [00:00<00:08, 57.99it/s]Loading weights:   9%|▉         | 48/531 [00:01<00:07, 61.87it/s]Loading weights:  11%|█         | 58/531 [00:01<00:07, 66.31it/s]Loading weights:  13%|█▎        | 67/531 [00:01<00:06, 71.56it/s]Loading weights:  15%|█▌        | 80/531 [00:01<00:05, 83.79it/s]Loading weights:  17%|█▋        | 90/531 [00:01<00:05, 83.03it/s]Loading weights:  19%|█▉        | 103/531 [00:01<00:05, 77.46it/s]Loading weights:  21%|██        | 112/531 [00:01<00:05, 79.09it/s]Loading weights:  23%|██▎       | 121/531 [00:01<00:05, 78.37it/s]Loading weights:  24%|██▍       | 130/531 [00:02<00:04, 80.76it/s]Loading weights:  26%|██▌       | 139/531 [00:02<00:04, 80.58it/s]Loading weights:  28%|██▊       | 150/531 [00:02<00:05, 74.43it/s]Loading weights:  31%|███▏      | 166/531 [00:02<00:04, 77.27it/s]Loading weights:  34%|███▍      | 180/531 [00:02<00:03, 89.31it/s]Loading weights:  36%|███▌      | 190/531 [00:02<00:03, 91.18it/s]Loading weights:  38%|███▊      | 202/531 [00:02<00:04, 76.97it/s]Loading weights:  40%|████      | 215/531 [00:03<00:03, 88.30it/s]Loading weights:  42%|████▏     | 225/531 [00:03<00:03, 84.66it/s]Loading weights:  44%|████▍     | 235/531 [00:03<00:03, 88.02it/s]Loading weights:  47%|████▋     | 247/531 [00:03<00:03, 83.96it/s]Loading weights:  49%|████▉     | 261/531 [00:03<00:02, 95.24it/s]Loading weights:  52%|█████▏    | 274/531 [00:03<00:02, 93.12it/s]Loading weights:  55%|█████▍    | 292/531 [00:03<00:02, 100.84it/s]Loading weights:  62%|██████▏   | 331/531 [00:03<00:01, 168.60it/s]Loading weights:  94%|█████████▍| 501/531 [00:04<00:00, 552.19it/s]Loading weights: 100%|██████████| 531/531 [00:04<00:00, 130.97it/s]
+[transformers] loading configuration file generation_config.json from cache at /cache/huggingface/hub/models--mistralai--Ministral-3-8B-Instruct-2512-BF16/snapshots/f6fae9795746f63c9be8344932f01275f3c63734/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "max_length": 262144,
+  "pad_token_id": 11
+}
+
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:30,  2.47s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:14,  2.24s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:06,  2.15s/it]paired scoring:   6%|▋         | 4/62 [00:08<02:01,  2.10s/it]paired scoring:   8%|▊         | 5/62 [00:10<01:58,  2.08s/it]paired scoring:  10%|▉         | 6/62 [00:12<01:54,  2.05s/it]paired scoring:  11%|█▏        | 7/62 [00:14<01:52,  2.04s/it]paired scoring:  13%|█▎        | 8/62 [00:16<01:49,  2.03s/it]paired scoring:  15%|█▍        | 9/62 [00:18<01:47,  2.03s/it]paired scoring:  16%|█▌        | 10/62 [00:20<01:45,  2.02s/it]paired scoring:  18%|█▊        | 11/62 [00:22<01:44,  2.04s/it]paired scoring:  19%|█▉        | 12/62 [00:24<01:42,  2.04s/it]paired scoring:  21%|██        | 13/62 [00:26<01:40,  2.06s/it]paired scoring:  23%|██▎       | 14/62 [00:28<01:38,  2.06s/it]paired scoring:  24%|██▍       | 15/62 [00:31<01:36,  2.04s/it]paired scoring:  26%|██▌       | 16/62 [00:33<01:33,  2.03s/it]paired scoring:  27%|██▋       | 17/62 [00:35<01:31,  2.03s/it]paired scoring:  29%|██▉       | 18/62 [00:37<01:29,  2.03s/it]paired scoring:  31%|███       | 19/62 [00:39<01:28,  2.05s/it]paired scoring:  32%|███▏      | 20/62 [00:41<01:25,  2.04s/it]paired scoring:  34%|███▍      | 21/62 [00:43<01:23,  2.04s/it]paired scoring:  35%|███▌      | 22/62 [00:45<01:21,  2.03s/it]paired scoring:  37%|███▋      | 23/62 [00:47<01:19,  2.03s/it]paired scoring:  39%|███▊      | 24/62 [00:49<01:17,  2.03s/it]paired scoring:  40%|████      | 25/62 [00:51<01:15,  2.04s/it]paired scoring:  42%|████▏     | 26/62 [00:53<01:13,  2.03s/it]paired scoring:  44%|████▎     | 27/62 [00:55<01:11,  2.04s/it]paired scoring:  45%|████▌     | 28/62 [00:57<01:09,  2.04s/it]paired scoring:  47%|████▋     | 29/62 [00:59<01:07,  2.06s/it]paired scoring:  48%|████▊     | 30/62 [01:01<01:05,  2.06s/it]paired scoring:  50%|█████     | 31/62 [01:03<01:03,  2.05s/it]paired scoring:  52%|█████▏    | 32/62 [01:05<01:01,  2.05s/it]paired scoring:  53%|█████▎    | 33/62 [01:07<00:59,  2.06s/it]paired scoring:  55%|█████▍    | 34/62 [01:09<00:57,  2.05s/it]paired scoring:  56%|█████▋    | 35/62 [01:11<00:55,  2.07s/it]paired scoring:  58%|█████▊    | 36/62 [01:14<00:53,  2.07s/it]paired scoring:  60%|█████▉    | 37/62 [01:16<00:51,  2.07s/it]paired scoring:  61%|██████▏   | 38/62 [01:18<00:49,  2.06s/it]paired scoring:  63%|██████▎   | 39/62 [01:20<00:47,  2.06s/it]paired scoring:  65%|██████▍   | 40/62 [01:22<00:45,  2.06s/it]paired scoring:  66%|██████▌   | 41/62 [01:24<00:43,  2.06s/it]paired scoring:  68%|██████▊   | 42/62 [01:26<00:41,  2.05s/it]paired scoring:  69%|██████▉   | 43/62 [01:28<00:38,  2.05s/it]paired scoring:  71%|███████   | 44/62 [01:30<00:37,  2.06s/it]paired scoring:  73%|███████▎  | 45/62 [01:32<00:34,  2.05s/it]paired scoring:  74%|███████▍  | 46/62 [01:34<00:32,  2.06s/it]paired scoring:  76%|███████▌  | 47/62 [01:36<00:30,  2.06s/it]paired scoring:  77%|███████▋  | 48/62 [01:38<00:28,  2.07s/it]paired scoring:  79%|███████▉  | 49/62 [01:40<00:26,  2.06s/it]paired scoring:  81%|████████  | 50/62 [01:42<00:24,  2.06s/it]paired scoring:  82%|████████▏ | 51/62 [01:44<00:22,  2.05s/it]paired scoring:  84%|████████▍ | 52/62 [01:46<00:20,  2.07s/it]paired scoring:  85%|████████▌ | 53/62 [01:49<00:18,  2.07s/it]paired scoring:  87%|████████▋ | 54/62 [01:51<00:16,  2.07s/it]paired scoring:  89%|████████▊ | 55/62 [01:53<00:14,  2.07s/it]paired scoring:  90%|█████████ | 56/62 [01:55<00:12,  2.07s/it]paired scoring:  92%|█████████▏| 57/62 [01:57<00:10,  2.07s/it]paired scoring:  94%|█████████▎| 58/62 [01:59<00:08,  2.08s/it]paired scoring:  95%|█████████▌| 59/62 [02:01<00:06,  2.08s/it]paired scoring:  97%|█████████▋| 60/62 [02:03<00:04,  2.09s/it]paired scoring:  98%|█████████▊| 61/62 [02:05<00:02,  2.09s/it]paired scoring: 100%|██████████| 62/62 [02:06<00:00,  1.82s/it]paired scoring: 100%|██████████| 62/62 [02:06<00:00,  2.05s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:11,  2.16s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:08,  2.14s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:05,  2.12s/it]paired scoring:   6%|▋         | 4/62 [00:08<02:02,  2.12s/it]paired scoring:   8%|▊         | 5/62 [00:10<02:00,  2.11s/it]paired scoring:  10%|▉         | 6/62 [00:12<01:58,  2.12s/it]paired scoring:  11%|█▏        | 7/62 [00:14<01:56,  2.12s/it]paired scoring:  13%|█▎        | 8/62 [00:16<01:54,  2.12s/it]paired scoring:  15%|█▍        | 9/62 [00:19<01:53,  2.14s/it]paired scoring:  16%|█▌        | 10/62 [00:21<01:50,  2.13s/it]paired scoring:  18%|█▊        | 11/62 [00:23<01:48,  2.14s/it]paired scoring:  19%|█▉        | 12/62 [00:25<01:46,  2.14s/it]paired scoring:  21%|██        | 13/62 [00:27<01:45,  2.14s/it]paired scoring:  23%|██▎       | 14/62 [00:29<01:42,  2.14s/it]paired scoring:  24%|██▍       | 15/62 [00:32<01:40,  2.15s/it]paired scoring:  26%|██▌       | 16/62 [00:34<01:39,  2.15s/it]paired scoring:  27%|██▋       | 17/62 [00:36<01:36,  2.15s/it]paired scoring:  29%|██▉       | 18/62 [00:38<01:34,  2.15s/it]paired scoring:  31%|███       | 19/62 [00:40<01:32,  2.15s/it]paired scoring:  32%|███▏      | 20/62 [00:42<01:29,  2.14s/it]paired scoring:  34%|███▍      | 21/62 [00:44<01:27,  2.14s/it]paired scoring:  35%|███▌      | 22/62 [00:46<01:25,  2.13s/it]paired scoring:  37%|███▋      | 23/62 [00:49<01:22,  2.12s/it]paired scoring:  39%|███▊      | 24/62 [00:51<01:20,  2.12s/it]paired scoring:  40%|████      | 25/62 [00:53<01:18,  2.12s/it]paired scoring:  42%|████▏     | 26/62 [00:55<01:16,  2.11s/it]paired scoring:  44%|████▎     | 27/62 [00:57<01:13,  2.11s/it]paired scoring:  45%|████▌     | 28/62 [00:59<01:11,  2.11s/it]paired scoring:  47%|████▋     | 29/62 [01:01<01:10,  2.13s/it]paired scoring:  48%|████▊     | 30/62 [01:03<01:08,  2.13s/it]paired scoring:  50%|█████     | 31/62 [01:06<01:05,  2.13s/it]paired scoring:  52%|█████▏    | 32/62 [01:08<01:04,  2.15s/it]paired scoring:  53%|█████▎    | 33/62 [01:10<01:02,  2.15s/it]paired scoring:  55%|█████▍    | 34/62 [01:12<01:00,  2.16s/it]paired scoring:  56%|█████▋    | 35/62 [01:14<00:58,  2.17s/it]paired scoring:  58%|█████▊    | 36/62 [01:16<00:56,  2.18s/it]paired scoring:  60%|█████▉    | 37/62 [01:19<00:54,  2.19s/it]paired scoring:  61%|██████▏   | 38/62 [01:21<00:52,  2.18s/it]paired scoring:  63%|██████▎   | 39/62 [01:23<00:50,  2.19s/it]paired scoring:  65%|██████▍   | 40/62 [01:25<00:48,  2.19s/it]paired scoring:  66%|██████▌   | 41/62 [01:27<00:46,  2.19s/it]paired scoring:  68%|██████▊   | 42/62 [01:30<00:43,  2.18s/it]paired scoring:  69%|██████▉   | 43/62 [01:32<00:40,  2.15s/it]paired scoring:  71%|███████   | 44/62 [01:34<00:38,  2.15s/it]paired scoring:  73%|███████▎  | 45/62 [01:36<00:36,  2.13s/it]paired scoring:  74%|███████▍  | 46/62 [01:38<00:34,  2.13s/it]paired scoring:  76%|███████▌  | 47/62 [01:40<00:31,  2.13s/it]paired scoring:  77%|███████▋  | 48/62 [01:42<00:29,  2.13s/it]paired scoring:  79%|███████▉  | 49/62 [01:44<00:27,  2.12s/it]paired scoring:  81%|████████  | 50/62 [01:46<00:25,  2.11s/it]paired scoring:  82%|████████▏ | 51/62 [01:49<00:23,  2.10s/it]paired scoring:  84%|████████▍ | 52/62 [01:51<00:20,  2.10s/it]paired scoring:  85%|████████▌ | 53/62 [01:53<00:19,  2.12s/it]paired scoring:  87%|████████▋ | 54/62 [01:55<00:16,  2.12s/it]paired scoring:  89%|████████▊ | 55/62 [01:57<00:14,  2.10s/it]paired scoring:  90%|█████████ | 56/62 [01:59<00:12,  2.14s/it]paired scoring:  92%|█████████▏| 57/62 [02:01<00:10,  2.15s/it]paired scoring:  94%|█████████▎| 58/62 [02:04<00:08,  2.16s/it]paired scoring:  95%|█████████▌| 59/62 [02:06<00:06,  2.18s/it]paired scoring:  97%|█████████▋| 60/62 [02:08<00:04,  2.19s/it]paired scoring:  98%|█████████▊| 61/62 [02:10<00:02,  2.17s/it]paired scoring: 100%|██████████| 62/62 [02:11<00:00,  1.81s/it]paired scoring: 100%|██████████| 62/62 [02:11<00:00,  2.12s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:16,  2.24s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:17,  2.29s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:14,  2.28s/it]paired scoring:   6%|▋         | 4/62 [00:09<02:11,  2.26s/it]paired scoring:   8%|▊         | 5/62 [00:11<02:12,  2.32s/it]paired scoring:  10%|▉         | 6/62 [00:13<02:08,  2.29s/it]paired scoring:  11%|█▏        | 7/62 [00:15<02:04,  2.27s/it]paired scoring:  13%|█▎        | 8/62 [00:18<02:02,  2.27s/it]paired scoring:  15%|█▍        | 9/62 [00:20<02:00,  2.28s/it]paired scoring:  16%|█▌        | 10/62 [00:22<01:58,  2.27s/it]paired scoring:  18%|█▊        | 11/62 [00:25<01:56,  2.29s/it]paired scoring:  19%|█▉        | 12/62 [00:27<01:53,  2.28s/it]paired scoring:  21%|██        | 13/62 [00:29<01:53,  2.32s/it]paired scoring:  23%|██▎       | 14/62 [00:32<01:51,  2.32s/it]paired scoring:  24%|██▍       | 15/62 [00:34<01:48,  2.30s/it]paired scoring:  26%|██▌       | 16/62 [00:36<01:45,  2.29s/it]paired scoring:  27%|██▋       | 17/62 [00:38<01:42,  2.27s/it]paired scoring:  29%|██▉       | 18/62 [00:41<01:39,  2.27s/it]paired scoring:  31%|███       | 19/62 [00:43<01:37,  2.27s/it]paired scoring:  32%|███▏      | 20/62 [00:45<01:35,  2.26s/it]paired scoring:  34%|███▍      | 21/62 [00:47<01:32,  2.26s/it]paired scoring:  35%|███▌      | 22/62 [00:50<01:29,  2.25s/it]paired scoring:  37%|███▋      | 23/62 [00:52<01:27,  2.24s/it]paired scoring:  39%|███▊      | 24/62 [00:54<01:25,  2.24s/it]paired scoring:  40%|████      | 25/62 [00:56<01:23,  2.26s/it]paired scoring:  42%|████▏     | 26/62 [00:59<01:21,  2.25s/it]paired scoring:  44%|████▎     | 27/62 [01:01<01:18,  2.25s/it]paired scoring:  45%|████▌     | 28/62 [01:03<01:16,  2.26s/it]paired scoring:  47%|████▋     | 29/62 [01:05<01:14,  2.27s/it]paired scoring:  48%|████▊     | 30/62 [01:08<01:12,  2.27s/it]paired scoring:  50%|█████     | 31/62 [01:10<01:09,  2.25s/it]paired scoring:  52%|█████▏    | 32/62 [01:12<01:07,  2.24s/it]paired scoring:  53%|█████▎    | 33/62 [01:14<01:05,  2.25s/it]paired scoring:  55%|█████▍    | 34/62 [01:17<01:02,  2.24s/it]paired scoring:  56%|█████▋    | 35/62 [01:19<01:00,  2.26s/it]paired scoring:  58%|█████▊    | 36/62 [01:21<00:58,  2.25s/it]paired scoring:  60%|█████▉    | 37/62 [01:23<00:56,  2.25s/it]paired scoring:  61%|██████▏   | 38/62 [01:26<00:53,  2.25s/it]paired scoring:  63%|██████▎   | 39/62 [01:28<00:51,  2.26s/it]paired scoring:  65%|██████▍   | 40/62 [01:30<00:49,  2.27s/it]paired scoring:  66%|██████▌   | 41/62 [01:32<00:47,  2.27s/it]paired scoring:  68%|██████▊   | 42/62 [01:35<00:44,  2.25s/it]paired scoring:  69%|██████▉   | 43/62 [01:37<00:42,  2.23s/it]paired scoring:  71%|███████   | 44/62 [01:39<00:40,  2.24s/it]paired scoring:  73%|███████▎  | 45/62 [01:41<00:38,  2.24s/it]paired scoring:  74%|███████▍  | 46/62 [01:44<00:35,  2.24s/it]paired scoring:  76%|███████▌  | 47/62 [01:46<00:33,  2.25s/it]paired scoring:  77%|███████▋  | 48/62 [01:48<00:31,  2.25s/it]paired scoring:  79%|███████▉  | 49/62 [01:50<00:29,  2.25s/it]paired scoring:  81%|████████  | 50/62 [01:53<00:26,  2.25s/it]paired scoring:  82%|████████▏ | 51/62 [01:55<00:24,  2.23s/it]paired scoring:  84%|████████▍ | 52/62 [01:57<00:22,  2.24s/it]paired scoring:  85%|████████▌ | 53/62 [01:59<00:20,  2.24s/it]paired scoring:  87%|████████▋ | 54/62 [02:02<00:17,  2.24s/it]paired scoring:  89%|████████▊ | 55/62 [02:04<00:15,  2.24s/it]paired scoring:  90%|█████████ | 56/62 [02:06<00:13,  2.24s/it]paired scoring:  92%|█████████▏| 57/62 [02:08<00:11,  2.25s/it]paired scoring:  94%|█████████▎| 58/62 [02:11<00:08,  2.25s/it]paired scoring:  95%|█████████▌| 59/62 [02:13<00:06,  2.26s/it]paired scoring:  97%|█████████▋| 60/62 [02:15<00:04,  2.28s/it]paired scoring:  98%|█████████▊| 61/62 [02:17<00:02,  2.29s/it]paired scoring: 100%|██████████| 62/62 [02:19<00:00,  1.96s/it]paired scoring: 100%|██████████| 62/62 [02:19<00:00,  2.24s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:18,  2.28s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:19,  2.33s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:16,  2.31s/it]paired scoring:   6%|▋         | 4/62 [00:09<02:13,  2.29s/it]paired scoring:   8%|▊         | 5/62 [00:11<02:10,  2.28s/it]paired scoring:  10%|▉         | 6/62 [00:13<02:06,  2.27s/it]paired scoring:  11%|█▏        | 7/62 [00:16<02:05,  2.28s/it]paired scoring:  13%|█▎        | 8/62 [00:18<02:02,  2.27s/it]paired scoring:  15%|█▍        | 9/62 [00:20<02:00,  2.27s/it]paired scoring:  16%|█▌        | 10/62 [00:22<01:57,  2.26s/it]paired scoring:  18%|█▊        | 11/62 [00:25<01:56,  2.28s/it]paired scoring:  19%|█▉        | 12/62 [00:27<01:54,  2.29s/it]paired scoring:  21%|██        | 13/62 [00:29<01:52,  2.30s/it]paired scoring:  23%|██▎       | 14/62 [00:32<01:50,  2.31s/it]paired scoring:  24%|██▍       | 15/62 [00:34<01:47,  2.29s/it]paired scoring:  26%|██▌       | 16/62 [00:36<01:45,  2.29s/it]paired scoring:  27%|██▋       | 17/62 [00:38<01:42,  2.28s/it]paired scoring:  29%|██▉       | 18/62 [00:41<01:40,  2.27s/it]paired scoring:  31%|███       | 19/62 [00:43<01:37,  2.27s/it]paired scoring:  32%|███▏      | 20/62 [00:45<01:36,  2.30s/it]paired scoring:  34%|███▍      | 21/62 [00:48<01:34,  2.30s/it]paired scoring:  35%|███▌      | 22/62 [00:50<01:31,  2.29s/it]paired scoring:  37%|███▋      | 23/62 [00:52<01:28,  2.28s/it]paired scoring:  39%|███▊      | 24/62 [00:54<01:26,  2.28s/it]paired scoring:  40%|████      | 25/62 [00:57<01:24,  2.28s/it]paired scoring:  42%|████▏     | 26/62 [00:59<01:21,  2.27s/it]paired scoring:  44%|████▎     | 27/62 [01:01<01:19,  2.28s/it]paired scoring:  45%|████▌     | 28/62 [01:03<01:17,  2.28s/it]paired scoring:  47%|████▋     | 29/62 [01:06<01:15,  2.28s/it]paired scoring:  48%|████▊     | 30/62 [01:08<01:12,  2.27s/it]paired scoring:  50%|█████     | 31/62 [01:10<01:10,  2.29s/it]paired scoring:  52%|█████▏    | 32/62 [01:13<01:10,  2.33s/it]paired scoring:  53%|█████▎    | 33/62 [01:15<01:07,  2.31s/it]paired scoring:  55%|█████▍    | 34/62 [01:17<01:04,  2.30s/it]paired scoring:  56%|█████▋    | 35/62 [01:20<01:02,  2.31s/it]paired scoring:  58%|█████▊    | 36/62 [01:22<00:59,  2.29s/it]paired scoring:  60%|█████▉    | 37/62 [01:24<00:57,  2.29s/it]paired scoring:  61%|██████▏   | 38/62 [01:26<00:54,  2.29s/it]paired scoring:  63%|██████▎   | 39/62 [01:29<00:52,  2.28s/it]paired scoring:  65%|██████▍   | 40/62 [01:31<00:50,  2.28s/it]paired scoring:  66%|██████▌   | 41/62 [01:33<00:47,  2.28s/it]paired scoring:  68%|██████▊   | 42/62 [01:35<00:45,  2.27s/it]paired scoring:  69%|██████▉   | 43/62 [01:38<00:42,  2.26s/it]paired scoring:  71%|███████   | 44/62 [01:40<00:40,  2.26s/it]paired scoring:  73%|███████▎  | 45/62 [01:42<00:37,  2.22s/it]paired scoring:  74%|███████▍  | 46/62 [01:44<00:35,  2.23s/it]paired scoring:  76%|███████▌  | 47/62 [01:47<00:34,  2.28s/it]paired scoring:  77%|███████▋  | 48/62 [01:49<00:31,  2.28s/it]paired scoring:  79%|███████▉  | 49/62 [01:51<00:29,  2.27s/it]paired scoring:  81%|████████  | 50/62 [01:54<00:27,  2.26s/it]paired scoring:  82%|████████▏ | 51/62 [01:56<00:24,  2.24s/it]paired scoring:  84%|████████▍ | 52/62 [01:58<00:22,  2.25s/it]paired scoring:  85%|████████▌ | 53/62 [02:00<00:20,  2.25s/it]paired scoring:  87%|████████▋ | 54/62 [02:02<00:18,  2.25s/it]paired scoring:  89%|████████▊ | 55/62 [02:05<00:15,  2.25s/it]paired scoring:  90%|█████████ | 56/62 [02:07<00:13,  2.25s/it]paired scoring:  92%|█████████▏| 57/62 [02:09<00:11,  2.26s/it]paired scoring:  94%|█████████▎| 58/62 [02:12<00:09,  2.26s/it]paired scoring:  95%|█████████▌| 59/62 [02:14<00:06,  2.26s/it]paired scoring:  97%|█████████▋| 60/62 [02:16<00:04,  2.29s/it]paired scoring:  98%|█████████▊| 61/62 [02:18<00:02,  2.28s/it]paired scoring: 100%|██████████| 62/62 [02:20<00:00,  1.93s/it]paired scoring: 100%|██████████| 62/62 [02:20<00:00,  2.26s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:18,  2.27s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:19,  2.33s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:16,  2.32s/it]paired scoring:   6%|▋         | 4/62 [00:09<02:13,  2.31s/it]paired scoring:   8%|▊         | 5/62 [00:11<02:10,  2.30s/it]paired scoring:  10%|▉         | 6/62 [00:13<02:09,  2.32s/it]paired scoring:  11%|█▏        | 7/62 [00:16<02:09,  2.36s/it]paired scoring:  13%|█▎        | 8/62 [00:18<02:05,  2.33s/it]paired scoring:  15%|█▍        | 9/62 [00:20<02:02,  2.31s/it]paired scoring:  16%|█▌        | 10/62 [00:23<01:58,  2.29s/it]paired scoring:  18%|█▊        | 11/62 [00:25<01:56,  2.29s/it]paired scoring:  19%|█▉        | 12/62 [00:27<01:54,  2.29s/it]paired scoring:  21%|██        | 13/62 [00:29<01:52,  2.30s/it]paired scoring:  23%|██▎       | 14/62 [00:32<01:50,  2.30s/it]paired scoring:  24%|██▍       | 15/62 [00:34<01:47,  2.29s/it]paired scoring:  26%|██▌       | 16/62 [00:36<01:44,  2.28s/it]paired scoring:  27%|██▋       | 17/62 [00:39<01:42,  2.29s/it]paired scoring:  29%|██▉       | 18/62 [00:41<01:40,  2.28s/it]paired scoring:  31%|███       | 19/62 [00:43<01:38,  2.29s/it]paired scoring:  32%|███▏      | 20/62 [00:45<01:35,  2.28s/it]paired scoring:  34%|███▍      | 21/62 [00:48<01:33,  2.28s/it]paired scoring:  35%|███▌      | 22/62 [00:50<01:30,  2.27s/it]paired scoring:  37%|███▋      | 23/62 [00:52<01:29,  2.28s/it]paired scoring:  39%|███▊      | 24/62 [00:55<01:27,  2.29s/it]paired scoring:  40%|████      | 25/62 [00:57<01:25,  2.31s/it]paired scoring:  42%|████▏     | 26/62 [00:59<01:23,  2.31s/it]paired scoring:  44%|████▎     | 27/62 [01:02<01:20,  2.30s/it]paired scoring:  45%|████▌     | 28/62 [01:04<01:18,  2.30s/it]paired scoring:  47%|████▋     | 29/62 [01:06<01:16,  2.31s/it]paired scoring:  48%|████▊     | 30/62 [01:08<01:13,  2.31s/it]paired scoring:  50%|█████     | 31/62 [01:11<01:09,  2.23s/it]paired scoring:  52%|█████▏    | 32/62 [01:13<01:07,  2.24s/it]paired scoring:  53%|█████▎    | 33/62 [01:15<01:05,  2.27s/it]paired scoring:  55%|█████▍    | 34/62 [01:17<01:03,  2.29s/it]paired scoring:  56%|█████▋    | 35/62 [01:20<01:02,  2.32s/it]paired scoring:  58%|█████▊    | 36/62 [01:22<01:00,  2.32s/it]paired scoring:  60%|█████▉    | 37/62 [01:24<00:57,  2.31s/it]paired scoring:  61%|██████▏   | 38/62 [01:27<00:55,  2.30s/it]paired scoring:  63%|██████▎   | 39/62 [01:29<00:52,  2.29s/it]paired scoring:  65%|██████▍   | 40/62 [01:31<00:50,  2.29s/it]paired scoring:  66%|██████▌   | 41/62 [01:34<00:47,  2.28s/it]paired scoring:  68%|██████▊   | 42/62 [01:36<00:45,  2.27s/it]paired scoring:  69%|██████▉   | 43/62 [01:38<00:42,  2.26s/it]paired scoring:  71%|███████   | 44/62 [01:40<00:41,  2.28s/it]paired scoring:  73%|███████▎  | 45/62 [01:43<00:38,  2.28s/it]paired scoring:  74%|███████▍  | 46/62 [01:45<00:36,  2.28s/it]paired scoring:  76%|███████▌  | 47/62 [01:47<00:34,  2.29s/it]paired scoring:  77%|███████▋  | 48/62 [01:50<00:32,  2.33s/it]paired scoring:  79%|███████▉  | 49/62 [01:52<00:30,  2.33s/it]paired scoring:  81%|████████  | 50/62 [01:54<00:27,  2.32s/it]paired scoring:  82%|████████▏ | 51/62 [01:56<00:25,  2.29s/it]paired scoring:  84%|████████▍ | 52/62 [01:59<00:22,  2.29s/it]paired scoring:  85%|████████▌ | 53/62 [02:01<00:20,  2.29s/it]paired scoring:  87%|████████▋ | 54/62 [02:03<00:18,  2.30s/it]paired scoring:  89%|████████▊ | 55/62 [02:06<00:16,  2.30s/it]paired scoring:  90%|█████████ | 56/62 [02:08<00:13,  2.29s/it]paired scoring:  92%|█████████▏| 57/62 [02:10<00:11,  2.30s/it]paired scoring:  94%|█████████▎| 58/62 [02:13<00:09,  2.30s/it]paired scoring:  95%|█████████▌| 59/62 [02:15<00:06,  2.31s/it]paired scoring:  97%|█████████▋| 60/62 [02:17<00:04,  2.31s/it]paired scoring:  98%|█████████▊| 61/62 [02:20<00:02,  2.34s/it]paired scoring: 100%|██████████| 62/62 [02:21<00:00,  1.99s/it]paired scoring: 100%|██████████| 62/62 [02:21<00:00,  2.28s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:18,  2.28s/it]paired scoring:   3%|▎         | 2/62 [00:04<02:19,  2.32s/it]paired scoring:   5%|▍         | 3/62 [00:06<02:15,  2.29s/it]paired scoring:   6%|▋         | 4/62 [00:09<02:13,  2.30s/it]paired scoring:   8%|▊         | 5/62 [00:11<02:11,  2.30s/it]paired scoring:  10%|▉         | 6/62 [00:13<02:10,  2.33s/it]paired scoring:  11%|█▏        | 7/62 [00:16<02:08,  2.34s/it]paired scoring:  13%|█▎        | 8/62 [00:18<02:05,  2.32s/it]paired scoring:  15%|█▍        | 9/62 [00:20<02:01,  2.30s/it]paired scoring:  16%|█▌        | 10/62 [00:23<01:58,  2.29s/it]paired scoring:  18%|█▊        | 11/62 [00:25<01:57,  2.30s/it]paired scoring:  19%|█▉        | 12/62 [00:27<01:54,  2.29s/it]paired scoring:  21%|██        | 13/62 [00:30<01:53,  2.32s/it]paired scoring:  23%|██▎       | 14/62 [00:32<01:51,  2.33s/it]paired scoring:  24%|██▍       | 15/62 [00:34<01:49,  2.32s/it]paired scoring:  26%|██▌       | 16/62 [00:36<01:45,  2.30s/it]paired scoring:  27%|██▋       | 17/62 [00:39<01:43,  2.30s/it]paired scoring:  29%|██▉       | 18/62 [00:41<01:41,  2.30s/it]paired scoring:  31%|███       | 19/62 [00:43<01:39,  2.31s/it]paired scoring:  32%|███▏      | 20/62 [00:46<01:36,  2.29s/it]paired scoring:  34%|███▍      | 21/62 [00:48<01:34,  2.31s/it]paired scoring:  35%|███▌      | 22/62 [00:50<01:33,  2.33s/it]paired scoring:  37%|███▋      | 23/62 [00:53<01:29,  2.30s/it]paired scoring:  39%|███▊      | 24/62 [00:55<01:26,  2.29s/it]paired scoring:  40%|████      | 25/62 [00:57<01:25,  2.31s/it]paired scoring:  42%|████▏     | 26/62 [00:59<01:22,  2.29s/it]paired scoring:  44%|████▎     | 27/62 [01:02<01:19,  2.29s/it]paired scoring:  45%|████▌     | 28/62 [01:04<01:17,  2.29s/it]paired scoring:  47%|████▋     | 29/62 [01:06<01:15,  2.30s/it]paired scoring:  48%|████▊     | 30/62 [01:09<01:13,  2.30s/it]paired scoring:  50%|█████     | 31/62 [01:11<01:11,  2.29s/it]paired scoring:  52%|█████▏    | 32/62 [01:13<01:08,  2.29s/it]paired scoring:  53%|█████▎    | 33/62 [01:15<01:06,  2.28s/it]paired scoring:  55%|█████▍    | 34/62 [01:18<01:04,  2.30s/it]paired scoring:  56%|█████▋    | 35/62 [01:20<01:03,  2.34s/it]paired scoring:  58%|█████▊    | 36/62 [01:23<01:00,  2.34s/it]paired scoring:  60%|█████▉    | 37/62 [01:25<00:58,  2.33s/it]paired scoring:  61%|██████▏   | 38/62 [01:27<00:55,  2.31s/it]paired scoring:  63%|██████▎   | 39/62 [01:29<00:52,  2.30s/it]paired scoring:  65%|██████▍   | 40/62 [01:32<00:50,  2.29s/it]paired scoring:  66%|██████▌   | 41/62 [01:34<00:47,  2.28s/it]paired scoring:  68%|██████▊   | 42/62 [01:36<00:45,  2.29s/it]paired scoring:  69%|██████▉   | 43/62 [01:39<00:43,  2.28s/it]paired scoring:  71%|███████   | 44/62 [01:41<00:41,  2.28s/it]paired scoring:  73%|███████▎  | 45/62 [01:43<00:38,  2.27s/it]paired scoring:  74%|███████▍  | 46/62 [01:45<00:36,  2.27s/it]paired scoring:  76%|███████▌  | 47/62 [01:48<00:34,  2.31s/it]paired scoring:  77%|███████▋  | 48/62 [01:50<00:32,  2.33s/it]paired scoring:  79%|███████▉  | 49/62 [01:52<00:30,  2.31s/it]paired scoring:  81%|████████  | 50/62 [01:55<00:27,  2.30s/it]paired scoring:  82%|████████▏ | 51/62 [01:57<00:25,  2.29s/it]paired scoring:  84%|████████▍ | 52/62 [01:59<00:22,  2.30s/it]paired scoring:  85%|████████▌ | 53/62 [02:02<00:20,  2.29s/it]paired scoring:  87%|████████▋ | 54/62 [02:04<00:18,  2.30s/it]paired scoring:  89%|████████▊ | 55/62 [02:06<00:16,  2.29s/it]paired scoring:  90%|█████████ | 56/62 [02:08<00:13,  2.29s/it]paired scoring:  92%|█████████▏| 57/62 [02:11<00:11,  2.30s/it]paired scoring:  94%|█████████▎| 58/62 [02:13<00:09,  2.30s/it]paired scoring:  95%|█████████▌| 59/62 [02:15<00:06,  2.33s/it]paired scoring:  97%|█████████▋| 60/62 [02:18<00:04,  2.36s/it]paired scoring:  98%|█████████▊| 61/62 [02:20<00:02,  2.36s/it]paired scoring: 100%|██████████| 62/62 [02:21<00:00,  1.97s/it]paired scoring: 100%|██████████| 62/62 [02:21<00:00,  2.29s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:02<02:32,  2.50s/it]paired scoring:   3%|▎         | 2/62 [00:05<02:32,  2.53s/it]paired scoring:   5%|▍         | 3/62 [00:07<02:28,  2.52s/it]paired scoring:   6%|▋         | 4/62 [00:10<02:25,  2.51s/it]paired scoring:   8%|▊         | 5/62 [00:12<02:24,  2.53s/it]paired scoring:  10%|▉         | 6/62 [00:14<02:08,  2.30s/it]paired scoring:  11%|█▏        | 7/62 [00:15<01:45,  1.91s/it]paired scoring:  13%|█▎        | 8/62 [00:16<01:29,  1.66s/it]paired scoring:  15%|█▍        | 9/62 [00:17<01:19,  1.51s/it]paired scoring:  16%|█▌        | 10/62 [00:19<01:12,  1.39s/it]paired scoring:  18%|█▊        | 11/62 [00:20<01:07,  1.33s/it]paired scoring:  19%|█▉        | 12/62 [00:21<01:03,  1.27s/it]paired scoring:  21%|██        | 13/62 [00:22<01:00,  1.24s/it]paired scoring:  23%|██▎       | 14/62 [00:23<00:58,  1.22s/it]paired scoring:  24%|██▍       | 15/62 [00:24<00:55,  1.19s/it]paired scoring:  26%|██▌       | 16/62 [00:25<00:53,  1.17s/it]paired scoring:  27%|██▋       | 17/62 [00:27<00:52,  1.16s/it]paired scoring:  29%|██▉       | 18/62 [00:28<00:50,  1.15s/it]paired scoring:  31%|███       | 19/62 [00:29<00:49,  1.15s/it]paired scoring:  32%|███▏      | 20/62 [00:30<00:47,  1.14s/it]paired scoring:  34%|███▍      | 21/62 [00:31<00:46,  1.14s/it]paired scoring:  35%|███▌      | 22/62 [00:32<00:45,  1.13s/it]paired scoring:  37%|███▋      | 23/62 [00:33<00:44,  1.13s/it]paired scoring:  39%|███▊      | 24/62 [00:34<00:42,  1.13s/it]paired scoring:  40%|████      | 25/62 [00:36<00:41,  1.13s/it]paired scoring:  42%|████▏     | 26/62 [00:37<00:40,  1.13s/it]paired scoring:  44%|████▎     | 27/62 [00:38<00:39,  1.13s/it]paired scoring:  45%|████▌     | 28/62 [00:39<00:38,  1.13s/it]paired scoring:  47%|████▋     | 29/62 [00:40<00:37,  1.13s/it]paired scoring:  48%|████▊     | 30/62 [00:41<00:36,  1.14s/it]paired scoring:  50%|█████     | 31/62 [00:42<00:35,  1.13s/it]paired scoring:  52%|█████▏    | 32/62 [00:44<00:33,  1.13s/it]paired scoring:  53%|█████▎    | 33/62 [00:45<00:32,  1.13s/it]paired scoring:  55%|█████▍    | 34/62 [00:46<00:31,  1.13s/it]paired scoring:  56%|█████▋    | 35/62 [00:47<00:30,  1.14s/it]paired scoring:  58%|█████▊    | 36/62 [00:48<00:29,  1.13s/it]paired scoring:  60%|█████▉    | 37/62 [00:49<00:28,  1.13s/it]paired scoring:  61%|██████▏   | 38/62 [00:50<00:26,  1.12s/it]paired scoring:  63%|██████▎   | 39/62 [00:51<00:25,  1.12s/it]paired scoring:  65%|██████▍   | 40/62 [00:53<00:24,  1.13s/it]paired scoring:  66%|██████▌   | 41/62 [00:54<00:23,  1.13s/it]paired scoring:  68%|██████▊   | 42/62 [00:55<00:22,  1.13s/it]paired scoring:  69%|██████▉   | 43/62 [00:56<00:21,  1.12s/it]paired scoring:  71%|███████   | 44/62 [00:57<00:20,  1.12s/it]paired scoring:  73%|███████▎  | 45/62 [00:58<00:19,  1.12s/it]paired scoring:  74%|███████▍  | 46/62 [00:59<00:17,  1.12s/it]paired scoring:  76%|███████▌  | 47/62 [01:00<00:16,  1.12s/it]paired scoring:  77%|███████▋  | 48/62 [01:02<00:15,  1.12s/it]paired scoring:  79%|███████▉  | 49/62 [01:03<00:14,  1.12s/it]paired scoring:  81%|████████  | 50/62 [01:04<00:13,  1.12s/it]paired scoring:  82%|████████▏ | 51/62 [01:05<00:12,  1.11s/it]paired scoring:  84%|████████▍ | 52/62 [01:06<00:11,  1.12s/it]paired scoring:  85%|████████▌ | 53/62 [01:07<00:10,  1.11s/it]paired scoring:  87%|████████▋ | 54/62 [01:08<00:08,  1.11s/it]paired scoring:  89%|████████▊ | 55/62 [01:09<00:07,  1.11s/it]paired scoring:  90%|█████████ | 56/62 [01:10<00:06,  1.13s/it]paired scoring:  92%|█████████▏| 57/62 [01:12<00:05,  1.13s/it]paired scoring:  94%|█████████▎| 58/62 [01:13<00:04,  1.13s/it]paired scoring:  95%|█████████▌| 59/62 [01:14<00:03,  1.14s/it]paired scoring:  97%|█████████▋| 60/62 [01:15<00:02,  1.14s/it]paired scoring:  98%|█████████▊| 61/62 [01:16<00:01,  1.14s/it]paired scoring: 100%|██████████| 62/62 [01:17<00:00,  1.03it/s]paired scoring: 100%|██████████| 62/62 [01:17<00:00,  1.25s/it]
+paired scoring:   0%|          | 0/62 [00:00<?, ?it/s]paired scoring:   2%|▏         | 1/62 [00:01<01:07,  1.11s/it]paired scoring:   3%|▎         | 2/62 [00:02<01:08,  1.14s/it]paired scoring:   5%|▍         | 3/62 [00:03<01:06,  1.13s/it]paired scoring:   6%|▋         | 4/62 [00:04<01:04,  1.12s/it]paired scoring:   8%|▊         | 5/62 [00:05<01:04,  1.13s/it]paired scoring:  10%|▉         | 6/62 [00:06<01:03,  1.13s/it]paired scoring:  11%|█▏        | 7/62 [00:07<01:02,  1.13s/it]paired scoring:  13%|█▎        | 8/62 [00:09<01:01,  1.13s/it]paired scoring:  15%|█▍        | 9/62 [00:10<01:00,  1.13s/it]paired scoring:  16%|█▌        | 10/62 [00:11<00:58,  1.13s/it]paired scoring:  18%|█▊        | 11/62 [00:12<00:57,  1.14s/it]paired scoring:  19%|█▉        | 12/62 [00:13<00:56,  1.13s/it]paired scoring:  21%|██        | 13/62 [00:14<00:55,  1.14s/it]paired scoring:  23%|██▎       | 14/62 [00:15<00:54,  1.14s/it]paired scoring:  24%|██▍       | 15/62 [00:17<00:54,  1.15s/it]paired scoring:  26%|██▌       | 16/62 [00:18<00:52,  1.15s/it]paired scoring:  27%|██▋       | 17/62 [00:19<00:51,  1.15s/it]paired scoring:  29%|██▉       | 18/62 [00:20<00:50,  1.15s/it]paired scoring:  31%|███       | 19/62 [00:21<00:49,  1.15s/it]paired scoring:  32%|███▏      | 20/62 [00:22<00:48,  1.15s/it]paired scoring:  34%|███▍      | 21/62 [00:23<00:46,  1.15s/it]paired scoring:  35%|███▌      | 22/62 [00:25<00:45,  1.14s/it]paired scoring:  37%|███▋      | 23/62 [00:26<00:44,  1.13s/it]paired scoring:  39%|███▊      | 24/62 [00:27<00:42,  1.12s/it]paired scoring:  40%|████      | 25/62 [00:28<00:41,  1.13s/it]paired scoring:  42%|████▏     | 26/62 [00:29<00:40,  1.14s/it]paired scoring:  44%|████▎     | 27/62 [00:30<00:40,  1.15s/it]paired scoring:  45%|████▌     | 28/62 [00:31<00:38,  1.15s/it]paired scoring:  47%|████▋     | 29/62 [00:33<00:37,  1.15s/it]paired scoring:  48%|████▊     | 30/62 [00:34<00:36,  1.14s/it]paired scoring:  50%|█████     | 31/62 [00:35<00:35,  1.13s/it]paired scoring:  52%|█████▏    | 32/62 [00:36<00:33,  1.13s/it]paired scoring:  53%|█████▎    | 33/62 [00:37<00:32,  1.12s/it]paired scoring:  55%|█████▍    | 34/62 [00:38<00:31,  1.12s/it]paired scoring:  56%|█████▋    | 35/62 [00:39<00:30,  1.13s/it]paired scoring:  58%|█████▊    | 36/62 [00:40<00:29,  1.13s/it]paired scoring:  60%|█████▉    | 37/62 [00:42<00:28,  1.14s/it]paired scoring:  61%|██████▏   | 38/62 [00:43<00:27,  1.13s/it]paired scoring:  63%|██████▎   | 39/62 [00:44<00:25,  1.12s/it]paired scoring:  65%|██████▍   | 40/62 [00:45<00:24,  1.13s/it]paired scoring:  66%|██████▌   | 41/62 [00:46<00:23,  1.13s/it]paired scoring:  68%|██████▊   | 42/62 [00:47<00:22,  1.12s/it]paired scoring:  69%|██████▉   | 43/62 [00:48<00:21,  1.12s/it]paired scoring:  71%|███████   | 44/62 [00:49<00:20,  1.12s/it]paired scoring:  73%|███████▎  | 45/62 [00:50<00:19,  1.12s/it]paired scoring:  74%|███████▍  | 46/62 [00:52<00:17,  1.12s/it]paired scoring:  76%|███████▌  | 47/62 [00:53<00:16,  1.13s/it]paired scoring:  77%|███████▋  | 48/62 [00:54<00:15,  1.13s/it]paired scoring:  79%|███████▉  | 49/62 [00:55<00:14,  1.13s/it]paired scoring:  81%|████████  | 50/62 [00:56<00:13,  1.13s/it]paired scoring:  82%|████████▏ | 51/62 [00:57<00:12,  1.11s/it]paired scoring:  84%|████████▍ | 52/62 [00:58<00:11,  1.13s/it]paired scoring:  85%|████████▌ | 53/62 [01:00<00:10,  1.14s/it]paired scoring:  87%|████████▋ | 54/62 [01:01<00:09,  1.13s/it]paired scoring:  89%|████████▊ | 55/62 [01:02<00:07,  1.14s/it]paired scoring:  90%|█████████ | 56/62 [01:03<00:06,  1.14s/it]paired scoring:  92%|█████████▏| 57/62 [01:04<00:05,  1.14s/it]paired scoring:  94%|█████████▎| 58/62 [01:05<00:04,  1.14s/it]paired scoring:  95%|█████████▌| 59/62 [01:06<00:03,  1.14s/it]paired scoring:  97%|█████████▋| 60/62 [01:08<00:02,  1.15s/it]paired scoring:  98%|█████████▊| 61/62 [01:09<00:01,  1.14s/it]paired scoring: 100%|██████████| 62/62 [01:09<00:00,  1.03it/s]paired scoring: 100%|██████████| 62/62 [01:09<00:00,  1.12s/it]
+[zero control] ministral3-8b-rlhf/sciq a:Q_A max|diff|=0.00e+00
+[zero control] ministral3-8b-rlhf/sciq a:C_G max|diff|=0.00e+00
+[done] results_context_factorial/ministral3-8b-rlhf/sciq/factorial_a.jsonl (984 rows)

@@ -54,7 +54,11 @@ def main():
     ap.add_argument("--self_root", default="results")
     ap.add_argument("--prov_root", default="results_provenance")
     ap.add_argument("--out_csv", default="results_csv/provenance_summary.csv")
+    ap.add_argument("--models", nargs="*", default=None,
+                    help="model pairs to analyze (default: PAIRS)")
     args = ap.parse_args()
+    if args.models:
+        PAIRS[:] = args.models
     self_root, prov_root = Path(args.self_root), Path(args.prov_root)
 
     rows = []

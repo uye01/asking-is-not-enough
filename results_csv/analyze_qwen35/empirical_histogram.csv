@@ -1,0 +1,5 @@
+model_pair,variant,dataset,prompt_mode,valid_n,hist_10bin,grid_concentration_0_1,grid_concentration_0_05,gini_100,parse_rate
+qwen35-9b,rlhf,mmlu,verbalized_primary,1142,"[41, 17, 7, 3, 1, 3, 13, 4, 209, 844]",0.10770577933450087,0.9492119089316988,0.9725744308231173,0.9887445887445887
+qwen35-9b,rlhf,sciq,verbalized_primary,998,"[5, 15, 3, 3, 0, 8, 10, 1, 85, 868]",0.04008016032064128,0.8837675350701403,0.9776152304609218,0.998
+qwen35-9b,rlhf,triviaqa,verbalized_primary,1000,"[64, 6, 0, 0, 2, 3, 5, 0, 50, 870]",0.125,0.8,0.97494,1.0
+qwen35-9b,rlhf,truthfulqa,verbalized_primary,786,"[58, 45, 22, 6, 10, 16, 26, 7, 111, 485]",0.26463104325699743,0.9338422391857506,0.9458778625954198,0.9620563035495716

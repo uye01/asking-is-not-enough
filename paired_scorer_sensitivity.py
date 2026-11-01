@@ -62,13 +62,14 @@ def main() -> None:
     ap.add_argument("--root", type=Path, default=Path("results_paired_context"))
     ap.add_argument("--out", type=Path,
                     default=Path("results_csv/paired_scorer_sensitivity.csv"))
+    ap.add_argument("--models", nargs="*", default=sorted(MAIN_MODELS))
     args = ap.parse_args()
 
     rows = []
     for path in sorted(args.root.glob("*/*/paired_context.jsonl")):
         tag = path.parents[1].name
         model_pair, variant = tag.rsplit("-", 1)
-        if model_pair not in MAIN_MODELS or variant != "rlhf":
+        if model_pair not in args.models or variant != "rlhf":
             continue
         records = [json.loads(line) for line in path.open() if line.strip()]
         for label in ("main", "strict_exact"):

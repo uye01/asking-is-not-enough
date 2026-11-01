@@ -69,7 +69,11 @@ def main():
                     default="results_csv/self_vs_gold_differing_strings.csv")
     ap.add_argument("--out_summary",
                     default="results_csv/self_vs_gold_differing_summary.csv")
+    ap.add_argument("--models", nargs="*", default=None,
+                    help="model pairs to analyze (default: PAIRS)")
     args = ap.parse_args()
+    if args.models:
+        PAIRS[:] = args.models
     self_root = Path(args.self_root)
     prov_root = Path(args.prov_root)
 

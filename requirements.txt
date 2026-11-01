@@ -3,8 +3,8 @@
 # Assumes a single A100 80GB GPU. No training; inference and analysis only.
 
 # Core
-torch>=2.1.0
-transformers>=4.45.0
+torch==2.5.1
+transformers==5.8.1
 accelerate>=0.30.0
 huggingface_hub>=0.24.0
 sentencepiece>=0.2.0

@@ -34,6 +34,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from seeding import cell_seed
+
 DATASETS = ["triviaqa", "sciq", "truthfulqa", "mmlu"]
 MODEL_PAIRS = ["llama3-8b", "mistral-7b-v03", "qwen25-7b"]
 ZERO_CONTROL_TOL = 0.02
@@ -104,7 +106,14 @@ def main() -> None:
                     default=Path("results_csv/origin_slot_macro.csv"))
     ap.add_argument("--B", type=int, default=10_000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--cell_seeds", action="store_true",
+                    help="Seed each cell's bootstrap from its identity "
+                         "(model, dataset) instead of its iteration order.")
+    ap.add_argument("--models", nargs="*", default=None,
+                    help="model pairs to analyze (default: MODEL_PAIRS)")
     args = ap.parse_args()
+    if args.models:
+        MODEL_PAIRS[:] = args.models
 
     rows, boots = [], []
     for i, pair in enumerate(MODEL_PAIRS):
@@ -123,7 +132,10 @@ def main() -> None:
                 )
 
             point = _stats(df)
-            boot = _bootstrap(df, B=args.B, seed=args.seed + 100 * i + j)
+            boot = _bootstrap(df, B=args.B, seed=(
+                cell_seed(args.seed, pair, dataset) if args.cell_seeds
+                else args.seed + 100 * i + j
+            ))
             rows.append({
                 "model_pair": pair,
                 "dataset": dataset,

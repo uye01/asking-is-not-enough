@@ -1,6 +1,6 @@
 """Task A (paper_v4) — multi-metric robustness, fully offline.
 
-LEGACY (pre-revision).  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
+LEGACY.  Retained for provenance only.  It reports a composite "bin-free" ECE that averages KDE-ECE, KS-calibration, and smoothed ECE into one scalar.  The revised paper does not use that composite: it reports the three estimators separately.  No reported number comes from this script.
 
 
 Question addressed: is the protocol sensitivity ECE-specific?
